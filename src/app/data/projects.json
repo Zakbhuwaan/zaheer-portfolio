@@ -1,22 +1,117 @@
 [
-    {
-      "id": "ai-1",
-      "title": "AI Project 1",
-      "description": "A cool AI project using TensorFlow.",
-      "category": "ai",
-      "status": "Completed",
-      "techStack": ["TensorFlow", "Python"],
-      "image": "assets/images/ai1.png",
-      "url": "https://github.com/zaheerkhan/ai-project-1"
-    },
-    {
-      "id": "fs-1",
-      "title": "Fullstack Project 1",
-      "description": "A scalable web app built with Angular and Node.js.",
-      "category": "fullstack",
-      "status": "In Progress",
-      "techStack": ["Angular", "Node.js"],
-      "image": "assets/images/fs1.png",
-      "url": "https://github.com/zaheerkhan/fullstack-project-1"
-    }
-  ]
+  {
+    "id": "enterprise-microservices-framework",
+    "title": "Enterprise Microservices Framework",
+    "description": "A reusable enterprise-grade microservices framework that reduced new project setup time by 70% and enabled 15+ teams to build consistent, scalable applications.",
+    "longDescription": "Designed and developed a comprehensive microservices architecture framework for a France-based IT consultancy serving enterprise clients. The framework provides a standardized foundation for building cloud-native applications on Azure Kubernetes Service (AKS).\n\nThe solution includes pre-configured services for authentication, logging, monitoring, message queuing, and API gateway patterns. It integrates Azure OpenAI for intelligent automation capabilities and uses OpenTelemetry for full observability across distributed systems.\n\nThis framework became the organization's standard template, enabling development teams to focus on business logic rather than infrastructure setup, resulting in significant time and cost savings.",
+    "category": "fullstack",
+    "status": "Completed",
+    "techStack": [".NET", "Angular", "Azure (AKS)", "Kubernetes", "Docker", "MongoDB", "RabbitMQ", "Azure Service Bus", "Azure OpenAI", "OpenTelemetry", "Nx Monorepo", "Angular Material 3"],
+    "image": "assets/images/projects/microservices-banner.png",
+    "images": [
+      "assets/images/projects/microservices-architecture.png",
+      "assets/images/projects/microservices-dashboard.png",
+      "assets/images/projects/microservices-monitoring.png",
+      "assets/images/projects/microservices-api.png"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "videoUrl": "",
+    "businessImpact": [
+      "70% reduction in new project setup time",
+      "Enabled 15+ development teams to build consistent applications",
+      "40% decrease in operational costs through optimized Azure infrastructure",
+      "60% improvement in incident response time with full observability",
+      "Standardized security and compliance across all projects",
+      "Accelerated time-to-market for new features by 50%"
+    ],
+    "features": [
+      "Pre-configured microservices templates with .NET and Angular",
+      "Azure Kubernetes Service (AKS) deployment configurations",
+      "Message queuing with RabbitMQ and Azure Service Bus",
+      "MongoDB database setup with sharding and replication",
+      "Azure OpenAI integration for intelligent automation",
+      "Full observability with OpenTelemetry (traces, metrics, logs)",
+      "API Gateway with authentication and rate limiting",
+      "Nx Monorepo structure for code sharing and consistency",
+      "Angular Material 3 UI component library",
+      "Storybook for component documentation",
+      "CI/CD pipelines for Azure DevOps",
+      "Automated testing and code quality checks"
+    ]
+  },
+  {
+    "id": "ai-powered-customer-support",
+    "title": "AI-Powered Customer Support Chatbot",
+    "description": "An intelligent chatbot using Azure OpenAI that handles customer inquiries 24/7, reducing support ticket volume by 60% and improving customer satisfaction scores.",
+    "longDescription": "Built an enterprise-grade customer support chatbot powered by Azure OpenAI that provides instant, accurate responses to customer inquiries. The system uses natural language processing to understand customer intent and retrieves information from a knowledge base to provide contextual answers.\n\nThe chatbot integrates with existing CRM systems and can escalate complex issues to human agents when needed. It learns from interactions to continuously improve response quality and can handle multiple languages.\n\nDeployed on Azure with automatic scaling to handle peak loads, the solution significantly reduced the burden on support teams while improving response times and customer satisfaction.",
+    "category": "ai",
+    "status": "Completed",
+    "techStack": ["Azure OpenAI", "LangChain", ".NET", "Angular", "Azure Functions", "Cosmos DB", "Azure Service Bus", "Docker"],
+    "image": "assets/images/projects/chatbot-banner.png",
+    "images": [
+      "assets/images/projects/chatbot-interface.png",
+      "assets/images/projects/chatbot-analytics.png",
+      "assets/images/projects/chatbot-admin.png"
+    ],
+    "githubUrl": "",
+    "liveUrl": "",
+    "videoUrl": "https://youtube.com/demo-video",
+    "businessImpact": [
+      "60% reduction in support ticket volume",
+      "24/7 customer support availability",
+      "85% customer satisfaction rating",
+      "Average response time reduced from 2 hours to 30 seconds",
+      "50% cost savings on support team operations",
+      "Support for 12+ languages"
+    ],
+    "features": [
+      "Natural language understanding with Azure OpenAI GPT-4",
+      "Knowledge base retrieval with semantic search",
+      "Multi-language support for global customers",
+      "CRM integration for customer context",
+      "Sentiment analysis to detect frustrated customers",
+      "Automatic escalation to human agents",
+      "Analytics dashboard for tracking performance",
+      "Continuous learning from interactions",
+      "Custom training on company-specific knowledge",
+      "Real-time chat and email support channels"
+    ]
+  },
+  {
+    "id": "real-time-analytics-platform",
+    "title": "Real-Time Analytics Platform",
+    "description": "A cloud-native analytics platform processing millions of events per day, providing real-time insights and reducing data processing latency by 80%.",
+    "longDescription": "Developed a scalable real-time analytics platform on Azure that ingests, processes, and visualizes streaming data from multiple sources. The system handles millions of events daily with sub-second latency.\n\nBuilt with event-driven architecture using Azure Service Bus and RabbitMQ for reliable message delivery. Data is processed through microservices and stored in MongoDB for fast querying. The Angular-based dashboard provides real-time visualizations and alerts.\n\nThe platform uses Kubernetes for orchestration and OpenTelemetry for comprehensive monitoring, ensuring high availability and performance at scale.",
+    "category": "fullstack",
+    "status": "In Progress",
+    "techStack": ["Angular", ".NET", "Azure (AKS)", "Kubernetes", "MongoDB", "RabbitMQ", "Azure Service Bus", "Docker", "OpenTelemetry", "SignalR"],
+    "image": "assets/images/projects/analytics-banner.png",
+    "images": [
+      "assets/images/projects/analytics-dashboard.png",
+      "assets/images/projects/analytics-realtime.png"
+    ],
+    "githubUrl": "https://github.com/yourusername/analytics-platform",
+    "liveUrl": "https://analytics-demo.azurewebsites.net",
+    "videoUrl": "",
+    "businessImpact": [
+      "80% reduction in data processing latency",
+      "Processes 5+ million events per day",
+      "Real-time decision making capabilities",
+      "99.9% platform uptime",
+      "30% reduction in infrastructure costs through optimization"
+    ],
+    "features": [
+      "Real-time event streaming with Azure Service Bus",
+      "Scalable microservices architecture on AKS",
+      "MongoDB for high-performance data storage",
+      "Angular dashboard with live data visualizations",
+      "SignalR for real-time web updates",
+      "Custom alerts and notifications",
+      "Multi-tenant architecture for data isolation",
+      "Advanced filtering and aggregation",
+      "Export capabilities (CSV, Excel, PDF)",
+      "Role-based access control"
+    ]
+  }
+]

@@ -57,7 +57,7 @@
           </div>
         </div>
 
-        <div class="p-6 pt-0 flex items-center justify-between">
+        <div class="p-6 pt-0 flex justify-end">
           <!-- View Details -->
           <a
             [routerLink]="['/projects', project.category, project.id]"
@@ -66,28 +66,6 @@
             <lucide-icon [img]="Eye" size="16"></lucide-icon>
             Details
           </a>
-
-          <!-- External Links -->
-          <div class="flex items-center space-x-2">
-            <a
-              *ngIf="project.githubUrl"
-              [href]="project.githubUrl"
-              target="_blank"
-              class="p-2 text-text-secondary hover:text-accent transition-all duration-200"
-              title="View on GitHub"
-            >
-              <lucide-icon [img]="Github" size="20"></lucide-icon>
-            </a>
-            <a
-              *ngIf="project.liveUrl"
-              [href]="project.liveUrl"
-              target="_blank"
-              class="p-2 text-text-secondary hover:text-accent transition-all duration-200"
-              title="Live Demo"
-            >
-              <lucide-icon [img]="ExternalLink" size="20"></lucide-icon>
-            </a>
-          </div>
         </div>
       </div>
     </div>

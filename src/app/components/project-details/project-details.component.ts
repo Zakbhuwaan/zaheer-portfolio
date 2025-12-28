@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { LucideAngularModule, ArrowLeft, Github, ExternalLink, FileText, Code, Lock, AlertCircle } from 'lucide-angular';
+import { LucideAngularModule, ArrowLeft, Github, ExternalLink, FileText, Code, Lock, AlertCircle, TrendingUp, CheckCircle, Sparkles, Image, Play } from 'lucide-angular';
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 import { Project } from '../../data/project.model';
 import { DataService } from '../../services/data.service';
@@ -22,6 +22,11 @@ export class ProjectDetailComponent implements OnInit {
   readonly Code = Code;
   readonly Lock = Lock;
   readonly AlertCircle = AlertCircle;
+  readonly TrendingUp = TrendingUp;
+  readonly CheckCircle = CheckCircle;
+  readonly Sparkles = Sparkles;
+  readonly Image = Image;
+  readonly Play = Play;
 
   project: Project | undefined;
 

@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(npm run build:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: implement dark minimalist theme and services section\n\n## Major Changes:\n\n### Dark Minimalist Theme Applied\n- Removed all colorful gradients \\(blue/purple/green/orange\\)\n- Applied consistent dark color palette \\(#0a0a0a, #111111, #18181b\\)\n- Single accent color \\(blue #3b82f6\\) throughout\n- Minimal borders and subtle hover effects\n- Updated all components: Hero, About, Projects, Skills, Timeline, Contact, Navigation\n\n### Services Section Implemented\n- Created services component with customer-focused language\n- 3 services: Intelligent Automation, Custom Web Solutions, Digital Strategy\n- Process steps \\(Discovery → Proposal → Development → Delivery\\)\n- Availability section with CTA\n\n### Tech Stack Updated to Azure Cloud\n- Updated to reflect Azure cloud development environment\n- Technologies: .NET, Angular, Azure \\(AKS\\), Kubernetes, Docker, MongoDB\n- Added: RabbitMQ, Azure Service Bus, Azure OpenAI Foundry, OpenTelemetry\n- Added: Nx Monorepo, Angular Material 3, Storybook\n- Removed: AWS, PostgreSQL, old tech stack\n\n### Experience Section Updated\n- Added real France-based IT consultancy MNC experience \\(2023-Present\\)\n- Highlighted microservices architecture framework project\n- Quantified business impact: 70% time savings, 40% cost reduction\n- Technologies: .NET, Angular, Azure, Kubernetes, Docker, MongoDB, RabbitMQ\n\n### Enhanced Project Model\n- Added fields: longDescription, images, githubUrl, liveUrl, videoUrl\n- Added: businessImpact[], features[] for better showcasing\n- Updated projects component to use new fields\n\n### UI Improvements\n- Simplified background \\(removed animated orbs\\)\n- Updated navigation with Services link\n- Consistent spacing and typography\n- Mobile-responsive design maintained\n\n## Files Changed:\n- Components: Hero, About, Services \\(new\\), Projects, Skills, Timeline, Contact, Navigation\n- Data: services.json, skills.json, timeline.json, project.model.ts\n- Styles: styles.css, tailwind.config.js, component CSS files\n- App: app.component.ts, app.component.html\n\n## Next Steps \\(TODO\\):\n- [ ] Add real project screenshots to assets/images/projects/\n- [ ] Add 3-5 real projects to projects.json\n- [ ] Update LinkedIn, GitHub URLs in contact section\n- [ ] Test responsiveness on mobile/tablet\n- [ ] Replace placeholder timeline entries with real data \\(if needed\\)\nEOF\n\\)\")",
+      "Bash(git commit:*)",
+      "WebFetch(domain:www.ishannaik.com)",
+      "Bash(npm start)",
+      "Bash(ng generate:*)"
     ]
   }
 }
