@@ -26,45 +26,6 @@
   }
 }
 
-/* Enhanced hover animations */
-.group:hover {
-  transform: translateY(-4px);
-}
-
-/* Icon animations */
-.group:hover lucide-angular {
-  transform: scale(1.1);
-  transition: transform 0.3s ease;
-}
-
-/* Gradient animation for timeline line */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
-  }
-}
-
-/* Custom scrollbar for better UX */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #60a5fa, #a855f7);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #3b82f6, #9333ea);
-}
 @media (max-width: 900px) {
   .timeline-card {
     padding: 1.5rem 1rem;

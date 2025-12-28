@@ -1,0 +1,63 @@
+[
+  {
+    "year": "2023-Present",
+    "role": "Senior Software Engineer - Microservices",
+    "company": "France-Based IT Consultancy (MNC)",
+    "location": "Remote",
+    "type": "work",
+    "icon": "Briefcase",
+    "description": "Architected and developed an enterprise-grade baseline framework using microservices architecture that serves as the organization's standard template for building scalable applications across multiple business units.",
+    "achievements": [
+      "Reduced new project setup time by 70% through reusable framework",
+      "Enabled 15+ development teams to build consistent, enterprise-ready applications",
+      "Decreased operational costs by 40% through optimized Azure infrastructure and microservices",
+      "Implemented full observability with OpenTelemetry, improving incident response by 60%"
+    ],
+    "technologies": [".NET", "Angular", "Azure (AKS)", "Kubernetes", "Docker", "MongoDB", "RabbitMQ", "Azure Service Bus", "Azure OpenAI", "OpenTelemetry", "Nx Monorepo", "Angular Material 3"]
+  },
+  {
+    "year": "2023",
+    "role": "AI/ML Engineer",
+    "company": "Tech Innovations Lab",
+    "location": "San Francisco, CA",
+    "type": "work",
+    "icon": "Code",
+    "description": "Developed and deployed machine learning models for predictive analytics and automation. Built data pipelines and implemented AI solutions for business optimization.",
+    "achievements": [
+      "Reduced operational costs by 35%",
+      "Deployed 8 ML models to production",
+      "Automated 15+ business processes"
+    ],
+    "technologies": ["Python", "TensorFlow", "Docker", "Kubernetes"]
+  },
+  {
+    "year": "2022",
+    "role": "Frontend Developer",
+    "company": "Digital Solutions Inc",
+    "location": "New York, NY",
+    "type": "work",
+    "icon": "Briefcase",
+    "description": "Created responsive and interactive user interfaces for web applications. Collaborated with UX designers to implement pixel-perfect designs and enhance user experience.",
+    "achievements": [
+      "Improved user engagement by 50%",
+      "Built 12+ responsive web applications",
+      "Optimized page load times by 60%"
+    ],
+    "technologies": ["React", "TypeScript", "Tailwind CSS", "Firebase"]
+  },
+  {
+    "year": "2021",
+    "role": "Computer Science Degree",
+    "company": "University of Technology",
+    "location": "Mumbai, India",
+    "type": "education",
+    "icon": "GraduationCap",
+    "description": "Bachelor of Technology in Computer Science Engineering with specialization in Artificial Intelligence and Machine Learning.",
+    "achievements": [
+      "Graduated Magna Cum Laude (GPA: 3.8/4.0)",
+      "Published 2 research papers",
+      "Led university coding club"
+    ],
+    "technologies": ["Data Structures", "Algorithms", "AI/ML", "Software Engineering"]
+  }
+]

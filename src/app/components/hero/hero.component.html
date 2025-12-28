@@ -2,47 +2,43 @@
   <div class="relative z-10 max-w-4xl mx-auto px-4">
     <!-- Professional Avatar -->
     <div class="relative mb-8">
-      <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-primary-400 to-primary-500 shadow-2xl border-4 border-white/20 flex items-center justify-center">
-        <lucide-icon [img]="User" size="48" class="text-white"></lucide-icon>
+      <div class="w-32 h-32 mx-auto rounded-full bg-dark-tertiary border border-border flex items-center justify-center">
+        <lucide-icon [img]="User" size="48" class="text-text-secondary"></lucide-icon>
       </div>
-      <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-green-500 rounded-full border-4 border-white/20"></div>
     </div>
 
     <!-- Main Heading -->
-    <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight text-white drop-shadow-lg">
+    <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-text-primary">
       Zaheer Khan
     </h1>
-    
+
     <!-- Dynamic Role Display -->
     <div class="mb-6 h-16 flex items-center justify-center">
-      <p class="text-2xl md:text-3xl font-medium text-primary-400 flex items-center">
+      <p class="text-2xl md:text-3xl font-medium text-accent flex items-center">
         {{ displayedText }}<span class="blinking-cursor ml-1">|</span>
       </p>
     </div>
 
     <!-- Description -->
-    <p class="max-w-2xl mx-auto mb-8 text-lg md:text-xl text-gray-200 leading-relaxed">
-      Passionate about building intelligent systems and modern web applications.<br />
+    <p class="max-w-2xl mx-auto mb-12 text-lg md:text-xl text-text-secondary leading-relaxed">
+      Passionate about building intelligent systems and modern web applications.
       Specialized in AI/ML solutions and full-stack development with a focus on scalable, user-centric design.
     </p>
 
-    <!-- Action Buttons using Spartan UI -->
-    <div class="flex flex-col sm:flex-row gap-4 mb-8 justify-center items-center">
-             <a 
-         href="assets/ZaheerKhalidKhan_CV.pdf" 
-         target="_blank"
-         hlmBtn
-         class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 bg-white text-black hover:bg-gray-100"
-       >
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row gap-4 mb-16 justify-center items-center">
+      <a
+        href="assets/ZaheerKhalidKhan_CV.pdf"
+        target="_blank"
+        class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-accent text-white hover:bg-accent-hover border border-accent"
+      >
         <lucide-icon [img]="Download" size="18"></lucide-icon>
         Download Resume
       </a>
-      
-      <a 
+
+      <a
         href="#contact"
-        hlmBtn
-        variant="outline"
-        class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold transition-all duration-200 text-white border-white/30 hover:bg-white/10"
+        class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 text-text-primary border border-border hover:border-accent hover:text-accent"
       >
         <lucide-icon [img]="ExternalLink" size="18"></lucide-icon>
         Contact Me
@@ -50,22 +46,18 @@
     </div>
 
     <!-- Quick Stats -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 max-w-3xl mx-auto">
-      <div class="text-center p-4 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-        <div class="text-2xl font-bold text-primary-400">5+</div>
-        <div class="text-sm text-gray-300">Years Experience</div>
+    <div class="grid grid-cols-3 gap-8 mt-12 max-w-2xl mx-auto">
+      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-1">5+</div>
+        <div class="text-sm text-text-secondary">Years</div>
       </div>
-      <div class="text-center p-4 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-        <div class="text-2xl font-bold text-primary-400">50+</div>
-        <div class="text-sm text-gray-300">Projects Completed</div>
+      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-1">50+</div>
+        <div class="text-sm text-text-secondary">Projects</div>
       </div>
-      <div class="text-center p-4 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-        <div class="text-2xl font-bold text-primary-400">15+</div>
-        <div class="text-sm text-gray-300">Technologies</div>
-      </div>
-      <div class="text-center p-4 bg-white/5 rounded-lg backdrop-blur-sm border border-white/10">
-        <div class="text-2xl font-bold text-primary-400">24/7</div>
-        <div class="text-sm text-gray-300">Availability</div>
+      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-1">15+</div>
+        <div class="text-sm text-text-secondary">Technologies</div>
       </div>
     </div>
   </div>

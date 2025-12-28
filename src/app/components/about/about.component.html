@@ -2,37 +2,37 @@
   <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
     <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+      <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
         About Me
       </h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full"></div>
+      <div class="w-16 h-px bg-accent mx-auto"></div>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-12 items-start">
       <!-- About Content -->
       <div class="space-y-6">
-        <h3 class="text-2xl md:text-3xl font-semibold text-white mb-6">
-          Passionate <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">AI Engineer</span> & 
-          <span class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Full-Stack Developer</span>
+        <h3 class="text-2xl md:text-3xl font-semibold text-text-primary mb-6">
+          Passionate <span class="text-accent">AI Engineer</span> &
+          <span class="text-accent">Full-Stack Developer</span>
         </h3>
-        
-        <p class="text-gray-300 text-lg leading-relaxed">
-          I'm a passionate software engineer dedicated to building intelligent solutions that drive business value. 
+
+        <p class="text-text-secondary text-lg leading-relaxed">
+          I'm a passionate software engineer dedicated to building intelligent solutions that drive business value.
           I focus on creating AI-powered applications and modern web experiences that solve real-world problems.
         </p>
-        
-        <p class="text-gray-300 text-lg leading-relaxed">
-          Continuously learning and exploring cutting-edge technologies, I specialize in integrating AI capabilities 
+
+        <p class="text-text-secondary text-lg leading-relaxed">
+          Continuously learning and exploring cutting-edge technologies, I specialize in integrating AI capabilities
           with full-stack development to deliver innovative solutions that exceed client expectations.
         </p>
 
-        <!-- Call to Action Button - Centered -->
-        <div class="mt-8 flex justify-center">
-          <button 
+        <!-- Call to Action Button -->
+        <div class="mt-8">
+          <button
             (click)="copyEmailToClipboard()"
-            class="inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+            class="inline-flex items-center gap-3 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-all duration-200 border border-accent"
           >
-            <lucide-angular [img]="Zap" size="20" class="transition-transform duration-300 group-hover:scale-110"></lucide-angular>
+            <lucide-angular [img]="Zap" size="20"></lucide-angular>
             {{ emailButtonText }}
           </button>
         </div>
@@ -40,21 +40,21 @@
 
       <!-- Tech Stack Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div *ngFor="let stack of techStacks" 
-          class="bg-white/5 backdrop-blur-lg border border-white/10 hover:border-{{stack.color}}-400/50 transition-all duration-300 transform hover:scale-105 p-6 rounded-xl group">
-          
+        <div *ngFor="let stack of techStacks"
+          class="bg-dark-tertiary border border-border hover:border-border-hover transition-all duration-200 p-6 rounded-lg group">
+
           <!-- Icon and Title -->
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 bg-gradient-to-br from-{{stack.color}}-400 to-{{stack.color}}-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-              <lucide-angular [img]="stack.icon" size="24" class="text-white"></lucide-angular>
+            <div class="w-10 h-10 bg-dark-secondary border border-border rounded-lg flex items-center justify-center">
+              <lucide-angular [img]="stack.icon" size="20" class="text-text-secondary"></lucide-angular>
             </div>
-            <h5 class="text-white font-bold text-lg">{{ stack.title }}</h5>
+            <h5 class="text-text-primary font-semibold text-base">{{ stack.title }}</h5>
           </div>
-          
+
           <!-- Technologies -->
           <div class="flex flex-wrap gap-2">
-            <div *ngFor="let tech of stack.technologies" 
-              class="bg-{{stack.color}}-400/20 text-{{stack.color}}-400 border border-{{stack.color}}-400/30 px-3 py-1 rounded-full text-sm backdrop-blur-sm">
+            <div *ngFor="let tech of stack.technologies"
+              class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs">
               {{ tech }}
             </div>
           </div>
@@ -63,22 +63,22 @@
     </div>
 
     <!-- Notable Achievements -->
-    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
-      <div class="text-center p-6 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl hover:border-blue-400/50 transition-all duration-300 hover:scale-105">
-        <div class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent mb-2">5+</div>
-        <div class="text-gray-300 text-sm">Active Projects</div>
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="text-center p-6 bg-dark-tertiary border border-border rounded-lg hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-2">5+</div>
+        <div class="text-text-secondary text-sm">Active Projects</div>
       </div>
-      <div class="text-center p-6 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl hover:border-green-400/50 transition-all duration-300 hover:scale-105">
-        <div class="text-3xl font-bold bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent mb-2">&lt;48hr</div>
-        <div class="text-gray-300 text-sm">Delivery Promise</div>
+      <div class="text-center p-6 bg-dark-tertiary border border-border rounded-lg hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-2">&lt;48hr</div>
+        <div class="text-text-secondary text-sm">Delivery Promise</div>
       </div>
-      <div class="text-center p-6 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl hover:border-purple-400/50 transition-all duration-300 hover:scale-105">
-        <div class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent mb-2">AI</div>
-        <div class="text-gray-300 text-sm">Early Adopter</div>
+      <div class="text-center p-6 bg-dark-tertiary border border-border rounded-lg hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-2">AI</div>
+        <div class="text-text-secondary text-sm">Early Adopter</div>
       </div>
-      <div class="text-center p-6 bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl hover:border-orange-400/50 transition-all duration-300 hover:scale-105">
-        <div class="text-3xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent mb-2">3</div>
-        <div class="text-gray-300 text-sm">AI Solutions Built</div>
+      <div class="text-center p-6 bg-dark-tertiary border border-border rounded-lg hover:border-border-hover transition-colors">
+        <div class="text-3xl font-bold text-text-primary mb-2">3</div>
+        <div class="text-text-secondary text-sm">AI Solutions Built</div>
       </div>
     </div>
   </div>

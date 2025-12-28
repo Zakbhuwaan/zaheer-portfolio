@@ -2,11 +2,11 @@
   <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
     <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
-        My <span class="text-transparent bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text">Journey</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+        My <span class="text-accent">Journey</span>
       </h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full"></div>
-      <p class="text-gray-300 mt-6 max-w-2xl mx-auto text-lg">
+      <div class="w-16 h-px bg-accent mx-auto"></div>
+      <p class="text-text-secondary mt-6 max-w-2xl mx-auto text-lg">
         A timeline of my professional growth, achievements, and the experiences that shaped my expertise
       </p>
     </div>
@@ -14,42 +14,41 @@
     <!-- Timeline Container -->
     <div class="relative">
       <!-- Vertical Timeline Line -->
-      <div class="absolute left-1/2 top-0 w-1 h-full bg-gradient-to-b from-blue-400 via-purple-500 to-blue-600 transform -translate-x-1/2 rounded-full shadow-lg shadow-blue-500/30"></div>
-      
+      <div class="absolute left-1/2 top-0 w-px h-full bg-border transform -translate-x-1/2"></div>
+
       <!-- Timeline Items -->
       <div class="space-y-12">
         <div *ngFor="let item of timeline; let i = index" class="relative flex items-center">
           <!-- Timeline Node -->
           <div class="absolute left-1/2 transform -translate-x-1/2 z-20">
-            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center border-4 border-white/20 shadow-lg shadow-blue-500/30 group-hover:scale-110 transition-transform duration-300">
-              <lucide-angular [img]="item.icon" class="w-8 h-8 text-white"></lucide-angular>
+            <div class="w-12 h-12 bg-dark-tertiary rounded-lg flex items-center justify-center border border-border">
+              <lucide-angular [img]="getIconForName(item.icon)" class="w-5 h-5 text-text-secondary"></lucide-angular>
             </div>
           </div>
 
           <!-- Content Card -->
           <div class="w-full">
             <div [class]="'timeline-item-' + (i % 2 === 0 ? 'left' : 'right')">
-              <div class="group bg-white/5 backdrop-blur-lg rounded-2xl p-8 border border-white/10 hover:border-blue-400/30 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/10 max-w-lg">
+              <div class="group bg-dark-tertiary rounded-lg p-8 border border-border hover:border-border-hover transition-all duration-200 max-w-lg">
                 <!-- Header -->
                 <div class="flex items-start justify-between mb-4">
                   <div class="flex-1">
                     <div class="flex items-center gap-3 mb-2">
-                      <span class="px-3 py-1 text-sm font-semibold rounded-full" 
-                            [class]="item.type === 'education' ? 'bg-green-500/20 text-green-400' : 'bg-blue-500/20 text-blue-400'">
+                      <span class="px-3 py-1 text-sm font-medium rounded bg-dark-secondary text-text-secondary border border-border">
                         {{ item.type === 'education' ? 'Education' : 'Work Experience' }}
                       </span>
-                      <div class="flex items-center gap-1 text-gray-400 text-sm">
+                      <div class="flex items-center gap-1 text-text-muted text-sm">
                         <lucide-angular [img]="Calendar" class="w-4 h-4"></lucide-angular>
                         <span>{{ item.year }}</span>
                       </div>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-1 group-hover:text-blue-300 transition-colors duration-300">
+                    <h3 class="text-xl font-bold text-text-primary mb-1">
                       {{ item.role }}
                     </h3>
-                    <div class="flex items-center gap-2 text-blue-400 font-medium mb-2">
+                    <div class="flex items-center gap-2 text-accent font-medium mb-2">
                       <span>{{ item.company }}</span>
                     </div>
-                    <div class="flex items-center gap-1 text-gray-400 text-sm mb-4">
+                    <div class="flex items-center gap-1 text-text-muted text-sm mb-4">
                       <lucide-angular [img]="MapPin" class="w-4 h-4"></lucide-angular>
                       <span>{{ item.location }}</span>
                     </div>
@@ -57,19 +56,19 @@
                 </div>
 
                 <!-- Description -->
-                <p class="text-gray-300 mb-6 leading-relaxed">
+                <p class="text-text-secondary mb-6 leading-relaxed">
                   {{ item.description }}
                 </p>
 
                 <!-- Achievements -->
                 <div class="mb-6">
-                  <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
-                    <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                  <h4 class="text-text-primary font-semibold mb-3 flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 bg-accent rounded-full"></div>
                     Key Achievements
                   </h4>
                   <ul class="space-y-2">
-                    <li *ngFor="let achievement of item.achievements" class="flex items-start gap-3 text-gray-300">
-                      <div class="w-1.5 h-1.5 bg-purple-400 rounded-full mt-2 flex-shrink-0"></div>
+                    <li *ngFor="let achievement of item.achievements" class="flex items-start gap-3 text-text-secondary">
+                      <div class="w-1 h-1 bg-text-muted rounded-full mt-2 flex-shrink-0"></div>
                       <span class="text-sm">{{ achievement }}</span>
                     </li>
                   </ul>
@@ -77,13 +76,13 @@
 
                 <!-- Technologies -->
                 <div>
-                  <h4 class="text-white font-semibold mb-3 flex items-center gap-2">
-                    <div class="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <h4 class="text-text-primary font-semibold mb-3 flex items-center gap-2">
+                    <div class="w-1.5 h-1.5 bg-accent rounded-full"></div>
                     Technologies & Skills
                   </h4>
                   <div class="flex flex-wrap gap-2">
-                    <span *ngFor="let tech of item.technologies" 
-                          class="px-3 py-1 bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-300 text-xs font-medium rounded-full border border-blue-400/30">
+                    <span *ngFor="let tech of item.technologies"
+                          class="px-3 py-1 bg-dark-secondary text-text-secondary text-xs font-medium rounded border border-border">
                       {{ tech }}
                     </span>
                   </div>

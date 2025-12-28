@@ -1,77 +1,106 @@
-[
-  {
-    "section": "Featured Capabilities",
-    "items": [
+{
+  "header": {
+    "title": "How I Can",
+    "highlight": "Transform",
+    "subtitle": "Your Business",
+    "description": "I deliver cutting-edge solutions that drive real business results, increase efficiency, and give you a competitive edge in today's digital landscape."
+  },
+  "valuePropositions": [
+    {
+      "id": "ai-automation",
+      "icon": "Brain",
+      "title": "AI & Automation Solutions",
+      "description": "Automate repetitive tasks, predict customer behavior, and unlock insights from your data with custom AI solutions that save time and increase revenue.",
+      "benefits": [
+        "Reduce operational costs by up to 40%",
+        "Predictive analytics for better decision making",
+        "Custom chatbots and intelligent assistants"
+      ],
+      "technologies": ["Azure OpenAI Foundry", "LangChain", "RabbitMQ", "Service Bus"],
+      "colorScheme": {
+        "gradient": "from-blue-500/10 to-purple-600/10",
+        "border": "border-blue-500/20",
+        "hoverBorder": "hover:border-blue-400/50",
+        "iconGradient": "from-blue-400 to-blue-600",
+        "dotColor": "bg-blue-400",
+        "techBg": "bg-blue-400/20",
+        "techText": "text-blue-300",
+        "techBorder": "border-blue-400/30"
+      }
+    },
+    {
+      "id": "web-applications",
+      "icon": "Monitor",
+      "title": "Enterprise Web Applications",
+      "description": "Scalable, secure web applications that streamline your business processes and provide exceptional user experiences across all devices.",
+      "benefits": [
+        "99.9% uptime with cloud infrastructure",
+        "Mobile-responsive design for all devices",
+        "Advanced security and data protection"
+      ],
+      "technologies": ["Angular", ".NET", "Angular Material 3", "Nx Monorepo", "Storybook"],
+      "colorScheme": {
+        "gradient": "from-emerald-500/10 to-teal-600/10",
+        "border": "border-emerald-500/20",
+        "hoverBorder": "hover:border-emerald-400/50",
+        "iconGradient": "from-emerald-400 to-emerald-600",
+        "dotColor": "bg-emerald-400",
+        "techBg": "bg-emerald-400/20",
+        "techText": "text-emerald-300",
+        "techBorder": "border-emerald-400/30"
+      }
+    },
+    {
+      "id": "digital-transformation",
+      "icon": "Zap",
+      "title": "Cloud & DevOps Excellence",
+      "description": "Modernize your infrastructure with Azure cloud solutions, containerization, and observability tools that ensure reliability and scalability.",
+      "benefits": [
+        "Azure Kubernetes Service (AKS) deployment",
+        "Containerization with Docker & Kubernetes",
+        "Full observability with OpenTelemetry"
+      ],
+      "technologies": ["Azure (AKS)", "Kubernetes", "Docker", "OpenTelemetry", "MongoDB"],
+      "colorScheme": {
+        "gradient": "from-purple-500/10 to-pink-600/10",
+        "border": "border-purple-500/20",
+        "hoverBorder": "hover:border-purple-400/50",
+        "iconGradient": "from-purple-400 to-purple-600",
+        "dotColor": "bg-purple-400",
+        "techBg": "bg-purple-400/20",
+        "techText": "text-purple-300",
+        "techBorder": "border-purple-400/30"
+      }
+    }
+  ],
+  "results": {
+    "title": "Proven Results That Matter",
+    "metrics": [
       {
-        "title": "AI-Driven Applications",
-        "description": [
-          "Real-time sentiment analysis for market or user data",
-          "Predictive systems tailored to finance, operations, or behavior",
-          "Computer vision use cases like attendance, detection, or tracking"
-        ],
-        "tools": ["FinBERT", "LSTM", "OpenCV", "Firebase"]
+        "value": "40%",
+        "label": "Average Cost Reduction",
+        "color": "text-blue-400"
       },
       {
-        "title": "Scalable Fullstack Platforms",
-        "description": [
-          "Admin portals, dashboards, and internal tooling",
-          "End-to-end authentication and role-based access"
-        ],
-        "tools": ["Angular", "ASP.NET Core", "SQL Server"]
+        "value": "99.9%",
+        "label": "System Uptime",
+        "color": "text-emerald-400"
       },
       {
-        "title": "Responsive Business Interfaces",
-        "description": [
-          "Mobile-first designs with optimized SEO performance",
-          "Custom-branded layouts using modern UI frameworks"
-        ],
-        "tools": ["Angular", "Tailwind CSS"]
+        "value": "3x",
+        "label": "Faster Development",
+        "color": "text-purple-400"
       },
       {
-        "title": "Live & Collaborative Systems",
-        "description": [
-          "Real-time dashboards and data visualizations",
-          "Attendance, chat, or alert systems with low latency"
-        ],
-        "tools": ["SignalR", "Firebase", "REST APIs"]
+        "value": "100%",
+        "label": "Client Satisfaction",
+        "color": "text-pink-400"
       }
     ]
   },
-  {
-    "section": "Technical Strengths",
-    "items": [
-      {
-        "name": "Machine Learning & NLP",
-        "examples": [
-          "LSTM networks",
-          "Classification pipelines",
-          "Financial sentiment modeling"
-        ]
-      },
-      {
-        "name": "Computer Vision",
-        "examples": [
-          "OpenCV workflows",
-          "Face/object detection",
-          "Frame-based tracking"
-        ]
-      },
-      {
-        "name": "Web Application Architecture",
-        "examples": [
-          "Angular component systems",
-          ".NET Core modular backends",
-          "Secure API design"
-        ]
-      },
-      {
-        "name": "Data & State Management",
-        "examples": [
-          "Relational data handling",
-          "Real-time sync",
-          "Session/auth control"
-        ]
-      }
-    ]
+  "cta": {
+    "title": "Ready to Transform Your Business?",
+    "description": "Let's discuss how these solutions can drive growth and efficiency for your specific business needs.",
+    "buttonText": "Start Your Project Today"
   }
-]
+}

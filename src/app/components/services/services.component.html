@@ -1,0 +1,132 @@
+<section id="services" class="relative py-20 bg-transparent" *ngIf="servicesData">
+  <div class="max-w-7xl mx-auto px-4 relative z-10">
+    <!-- Section Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
+        {{ servicesData.header.title }}
+      </h2>
+      <div class="w-16 h-px bg-accent mx-auto mb-6"></div>
+      <p class="text-text-secondary max-w-2xl mx-auto text-lg">
+        {{ servicesData.header.subtitle }}
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid lg:grid-cols-3 gap-6 mb-20">
+      <div *ngFor="let service of servicesData.services"
+        class="bg-dark-tertiary border border-border hover:border-border-hover transition-all duration-200 rounded-lg p-8 flex flex-col"
+      >
+        <!-- Icon & Title -->
+        <div class="mb-6">
+          <div class="w-14 h-14 bg-dark-secondary border border-border rounded-lg flex items-center justify-center mb-4">
+            <lucide-icon [img]="getIconForName(service.icon)" size="28" class="text-text-secondary"></lucide-icon>
+          </div>
+          <h3 class="text-2xl font-bold text-text-primary mb-2">{{ service.title }}</h3>
+          <p class="text-text-secondary leading-relaxed">
+            {{ service.description }}
+          </p>
+        </div>
+
+        <!-- Deliverables -->
+        <div class="mb-6 flex-grow">
+          <h4 class="text-text-primary font-semibold mb-3 flex items-center gap-2">
+            <div class="w-1.5 h-1.5 bg-accent rounded-full"></div>
+            What You Get
+          </h4>
+          <ul class="space-y-2">
+            <li *ngFor="let deliverable of service.deliverables" class="flex items-start gap-3 text-text-secondary text-sm">
+              <lucide-icon [img]="CheckCircle" size="16" class="text-accent mt-0.5 flex-shrink-0"></lucide-icon>
+              <span>{{ deliverable }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Technologies -->
+        <div class="mb-6">
+          <h4 class="text-text-primary font-semibold mb-3 text-sm">Technologies</h4>
+          <div class="flex flex-wrap gap-2">
+            <span *ngFor="let tech of service.technologies"
+              class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs">
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Timeline & Price -->
+        <div class="pt-6 border-t border-border flex items-center justify-between">
+          <div class="flex items-center gap-2 text-text-secondary text-sm">
+            <lucide-icon [img]="Clock" size="16"></lucide-icon>
+            <span>{{ service.timeline }}</span>
+          </div>
+          <div class="text-accent font-semibold">
+            {{ service.startingPrice }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Section -->
+    <div class="mb-20">
+      <h3 class="text-3xl font-bold text-text-primary text-center mb-12">
+        {{ servicesData.process.title }}
+      </h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div *ngFor="let step of servicesData.process.steps"
+          class="bg-dark-tertiary border border-border rounded-lg p-6 relative"
+        >
+          <!-- Step Number -->
+          <div class="text-5xl font-bold text-accent mb-4">
+            {{ step.number }}
+          </div>
+          <h4 class="text-xl font-bold text-text-primary mb-2">{{ step.title }}</h4>
+          <p class="text-text-secondary text-sm leading-relaxed">
+            {{ step.description }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability Section -->
+    <div class="bg-dark-tertiary border border-border rounded-lg p-8">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-bold text-text-primary mb-4">
+            {{ servicesData.availability.status }}
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <lucide-icon [img]="CheckCircle" size="20" class="text-accent mt-0.5 flex-shrink-0"></lucide-icon>
+              <div>
+                <div class="text-text-primary font-medium">Response Time</div>
+                <div class="text-text-secondary text-sm">{{ servicesData.availability.responseTime }}</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <lucide-icon [img]="CheckCircle" size="20" class="text-accent mt-0.5 flex-shrink-0"></lucide-icon>
+              <div>
+                <div class="text-text-primary font-medium">Working Hours</div>
+                <div class="text-text-secondary text-sm">{{ servicesData.availability.workingHours }}</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <lucide-icon [img]="CheckCircle" size="20" class="text-accent mt-0.5 flex-shrink-0"></lucide-icon>
+              <div>
+                <div class="text-text-primary font-medium">Location</div>
+                <div class="text-text-secondary text-sm">{{ servicesData.availability.location }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center md:justify-end">
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-all duration-200 border border-accent"
+          >
+            Start Your Project
+            <lucide-icon [img]="ArrowRight" size="18"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Services",
+    "subtitle": "Business solutions that help you grow faster and work smarter"
+  },
+  "services": [
+    {
+      "id": "intelligent-automation",
+      "title": "Intelligent Automation",
+      "icon": "Brain",
+      "description": "Automate repetitive tasks and customer interactions with smart AI solutions. Save time, reduce costs, and improve customer satisfaction.",
+      "deliverables": [
+        "24/7 automated customer support",
+        "Smart workflows that learn and improve",
+        "Automated data processing and insights",
+        "Integration with your existing tools"
+      ],
+      "technologies": ["Azure OpenAI", "Automation", "RabbitMQ", "Service Bus"],
+      "timeline": "2-4 weeks",
+      "startingPrice": "Contact for quote"
+    },
+    {
+      "id": "custom-web-solutions",
+      "title": "Custom Web Solutions",
+      "icon": "Code",
+      "description": "Turn your business idea into a professional web platform. Whether it's a customer portal, internal tool, or online service - we build it.",
+      "deliverables": [
+        "Responsive website or web app",
+        "Secure user accounts and data",
+        "Mobile-friendly design",
+        "Fast, reliable, and scalable"
+      ],
+      "technologies": ["Angular", ".NET", "MongoDB", "Azure Cloud"],
+      "timeline": "4-8 weeks",
+      "startingPrice": "Contact for quote"
+    },
+    {
+      "id": "digital-strategy",
+      "title": "Digital Strategy & Optimization",
+      "icon": "Lightbulb",
+      "description": "Get expert guidance on improving your digital presence. I'll review what you have and recommend practical ways to make it better and faster.",
+      "deliverables": [
+        "Technology assessment and recommendations",
+        "Performance improvement plan",
+        "Security and reliability review",
+        "Cost optimization strategies"
+      ],
+      "technologies": ["Azure (AKS)", "Kubernetes", "Docker", "OpenTelemetry"],
+      "timeline": "1-2 weeks",
+      "startingPrice": "Contact for quote"
+    }
+  ],
+  "process": {
+    "title": "How I Work",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery",
+        "description": "We discuss your project goals, requirements, and timeline to ensure clear expectations."
+      },
+      {
+        "number": "02",
+        "title": "Proposal",
+        "description": "I provide a detailed proposal with scope, timeline, and fixed pricing for your approval."
+      },
+      {
+        "number": "03",
+        "title": "Development",
+        "description": "Regular updates and check-ins throughout development with working demos at key milestones."
+      },
+      {
+        "number": "04",
+        "title": "Delivery",
+        "description": "Final testing, deployment, documentation, and knowledge transfer to your team."
+      }
+    ]
+  },
+  "availability": {
+    "status": "Available for new projects",
+    "responseTime": "Usually within 24 hours",
+    "workingHours": "Monday-Friday, 9 AM - 6 PM IST",
+    "remote": true,
+    "location": "Remote worldwide"
+  }
+}

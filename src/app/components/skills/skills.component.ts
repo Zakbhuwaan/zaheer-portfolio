@@ -1,21 +1,22 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
 import { LucideAngularModule, Brain, Monitor, Zap, Code, Database, Globe, Cpu, Shield, BarChart3, Rocket, Mail } from 'lucide-angular';
-import skillsData from '../../data/skills.json';
+import { SkillsData } from '../../data/skills.model';
+import { DataService } from '../../services/data.service';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
   imports: [
-    CommonModule, 
+    CommonModule,
     HlmButtonDirective,
     LucideAngularModule
   ],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.css'
 })
-export class SkillsComponent {
+export class SkillsComponent implements OnInit {
   readonly Code = Code;
   readonly Database = Database;
   readonly Globe = Globe;
@@ -28,12 +29,29 @@ export class SkillsComponent {
   readonly Rocket = Rocket;
   readonly Mail = Mail;
 
-  getIconForCategory(category: string) {
-    switch (category) {
-      case 'AI & Automation': return this.Brain;
-      case 'Web Applications': return this.Monitor;
-      case 'Digital Transformation': return this.Zap;
-      case 'Contact': return this.Mail;
+  skillsData?: SkillsData;
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    this.dataService.getSkills().subscribe(data => {
+      this.skillsData = data;
+    });
+  }
+
+  getIconForName(iconName: string) {
+    switch (iconName) {
+      case 'Brain': return this.Brain;
+      case 'Monitor': return this.Monitor;
+      case 'Zap': return this.Zap;
+      case 'Mail': return this.Mail;
+      case 'Code': return this.Code;
+      case 'Database': return this.Database;
+      case 'Globe': return this.Globe;
+      case 'Cpu': return this.Cpu;
+      case 'Shield': return this.Shield;
+      case 'BarChart3': return this.BarChart3;
+      case 'Rocket': return this.Rocket;
       default: return this.Code;
     }
   }

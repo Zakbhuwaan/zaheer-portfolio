@@ -1,13 +1,148 @@
-<section *ngIf="project">
-    <h2>{{ project.title }}</h2>
-    <img *ngIf="project.image" [src]="project.image" [alt]="project.title" width="300" />
-    <p>{{ project.description }}</p>
-    <div>Status: {{ project.status }}</div>
-    <div>Category: {{ project.category }}</div>
-    <div>Tech Stack: {{ project.techStack.join(', ') }}</div>
-    <a *ngIf="project.url" [href]="project.url" target="_blank">View on GitHub</a>
-  </section>
-  <section *ngIf="!project">
-    <p>Project not found.</p>
-  </section>
+<section *ngIf="project" class="relative min-h-screen py-20 bg-transparent">
+  <div class="max-w-5xl mx-auto px-4 relative z-10">
+    <!-- Back Button -->
+    <a
+      routerLink="/"
+      fragment="projects"
+      class="inline-flex items-center gap-2 text-gray-300 hover:text-blue-400 mb-8 transition-colors duration-200"
+    >
+      <lucide-icon [img]="ArrowLeft" size="20"></lucide-icon>
+      <span>Back to Projects</span>
+    </a>
+
+    <!-- Project Header -->
+    <div class="mb-12">
+      <div class="flex flex-wrap items-center gap-4 mb-4">
+        <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-blue-600 bg-clip-text text-transparent">
+          {{ project.title }}
+        </h1>
+        <span
+          [class]="'px-4 py-2 rounded-full text-sm font-medium border ' + getStatusColor(project.status)"
+        >
+          {{ project.status }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 text-gray-400">
+        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-400/30 rounded-full text-sm capitalize">
+          {{ project.category }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Project Image -->
+    <div *ngIf="project.image" class="mb-12 rounded-xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-lg">
+      <img
+        [src]="project.image"
+        [alt]="project.title"
+        class="w-full h-auto object-cover"
+      />
+    </div>
+
+    <!-- Project Content -->
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Main Content -->
+      <div class="md:col-span-2 space-y-8">
+        <!-- Description -->
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-8">
+          <h2 class="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
+            <lucide-icon [img]="FileText" size="24" class="text-blue-400"></lucide-icon>
+            About This Project
+          </h2>
+          <p class="text-gray-300 leading-relaxed text-lg">
+            {{ project.description }}
+          </p>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-8">
+          <h2 class="text-2xl font-semibold text-white mb-6 flex items-center gap-2">
+            <lucide-icon [img]="Code" size="24" class="text-purple-400"></lucide-icon>
+            Tech Stack
+          </h2>
+          <div class="flex flex-wrap gap-3">
+            <span
+              *ngFor="let tech of project.techStack"
+              class="px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 text-blue-300 border border-blue-400/30 rounded-lg font-medium hover:border-blue-400 transition-all duration-200"
+            >
+              {{ tech }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Project Links -->
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+          <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <lucide-icon [img]="ExternalLink" size="20" class="text-green-400"></lucide-icon>
+            Project Links
+          </h3>
+
+          <div class="space-y-3">
+            <a
+              *ngIf="project.url"
+              [href]="project.url"
+              target="_blank"
+              class="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-blue-400/50 rounded-lg transition-all duration-200 group"
+            >
+              <lucide-icon [img]="Github" size="20" class="text-gray-400 group-hover:text-blue-400"></lucide-icon>
+              <span class="text-gray-300 group-hover:text-white">View on GitHub</span>
+            </a>
+
+            <button
+              *ngIf="!project.url"
+              disabled
+              class="flex items-center gap-3 p-3 bg-white/5 border border-white/10 rounded-lg opacity-50 cursor-not-allowed w-full"
+            >
+              <lucide-icon [img]="Lock" size="20" class="text-gray-400"></lucide-icon>
+              <span class="text-gray-400">Private Repository</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Project Stats -->
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-6">
+          <h3 class="text-lg font-semibold text-white mb-4">Project Info</h3>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Status</span>
+              <span class="text-white font-medium">{{ project.status }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Category</span>
+              <span class="text-white font-medium capitalize">{{ project.category }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Technologies</span>
+              <span class="text-white font-medium">{{ project.techStack.length }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Not Found State -->
+<section *ngIf="!project" class="relative min-h-screen flex items-center justify-center py-20 bg-transparent">
+  <div class="text-center">
+    <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl p-12 max-w-md mx-auto">
+      <lucide-icon [img]="AlertCircle" size="64" class="text-red-400 mx-auto mb-4"></lucide-icon>
+      <h2 class="text-3xl font-bold text-white mb-4">Project Not Found</h2>
+      <p class="text-gray-300 mb-8">The project you're looking for doesn't exist or has been removed.</p>
+      <a
+        routerLink="/"
+        fragment="projects"
+        hlmBtn
+        class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-lg transition-all duration-300"
+      >
+        <lucide-icon [img]="ArrowLeft" size="18"></lucide-icon>
+        Back to Projects
+      </a>
+    </div>
+  </div>
+</section>
   

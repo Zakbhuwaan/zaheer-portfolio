@@ -1,7 +1,7 @@
 .blinking-cursor {
   animation: blink 1s steps(2, start) infinite;
-  font-weight: bold;
-  color: #22d3ee; /* Tailwind cyan-400 */
+  font-weight: normal;
+  color: var(--accent);
 }
 
 @keyframes blink {

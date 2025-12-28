@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1",
+    "name": "Sarah Mitchell",
+    "role": "Founder",
+    "company": "TechStart Solutions",
+    "image": null,
+    "rating": 5,
+    "text": "Zaheer built our AI-powered customer support chatbot in just 3 weeks. The implementation was smooth, and it's already handling 60% of our support tickets automatically.",
+    "project": "AI Chatbot Integration",
+    "date": "2024-11"
+  },
+  {
+    "id": "2",
+    "name": "Michael Chen",
+    "role": "CTO",
+    "company": "DataFlow Inc",
+    "image": null,
+    "rating": 5,
+    "text": "Excellent full-stack developer. Zaheer delivered a complex analytics dashboard ahead of schedule with clean, maintainable code. Highly recommend for any web development project.",
+    "project": "Analytics Platform",
+    "date": "2024-09"
+  },
+  {
+    "id": "3",
+    "name": "Priya Sharma",
+    "role": "Product Manager",
+    "company": "EduTech Platform",
+    "image": null,
+    "rating": 5,
+    "text": "Working with Zaheer was a great experience. Clear communication, professional approach, and delivered exactly what we needed. Will definitely hire again.",
+    "project": "Learning Management System",
+    "date": "2024-07"
+  }
+]

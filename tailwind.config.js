@@ -6,20 +6,34 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        midnight: {
-          900: '#0a1124', // Deep midnight blue
-          800: '#172554', // Slightly lighter
+        dark: {
+          primary: '#0a0a0a',
+          secondary: '#111111',
+          tertiary: '#18181b',
         },
-        primary: {
-          400: '#c084fc', // Light purple
-          500: '#a259f7', // Main purple
+        text: {
+          primary: '#e4e4e7',
+          secondary: '#a1a1aa',
+          muted: '#71717a',
         },
-        light: {
-          100: '#f3f4f6', // Light gray
+        accent: {
+          DEFAULT: '#3b82f6',
+          hover: '#2563eb',
+        },
+        border: {
+          DEFAULT: '#27272a',
+          hover: '#3f3f46',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Rubik', 'ui-sans-serif', 'system-ui'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
+        'heading': ['3rem', { lineHeight: '1.2', letterSpacing: '-0.02em' }],
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.6s ease-out',
       }
     },
   },
