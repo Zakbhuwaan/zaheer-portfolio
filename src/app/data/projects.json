@@ -8,21 +8,16 @@
     "status": "Completed",
     "techStack": [".NET", "Angular", "Azure (AKS)", "Kubernetes", "Docker", "MongoDB", "RabbitMQ", "Azure Service Bus", "Azure OpenAI", "OpenTelemetry", "Nx Monorepo", "Angular Material 3"],
     "image": "assets/images/projects/microservices-banner.png",
-    "images": [
-      "assets/images/projects/microservices-architecture.png",
-      "assets/images/projects/microservices-dashboard.png",
-      "assets/images/projects/microservices-monitoring.png",
-      "assets/images/projects/microservices-api.png"
-    ],
+    "images": [],
     "githubUrl": "",
     "liveUrl": "",
     "videoUrl": "",
     "businessImpact": [
       "70% reduction in new project setup time",
       "Enabled 15+ development teams to build consistent applications",
-      "40% decrease in operational costs through optimized Azure infrastructure",
+      "40% decrease in operational costs through optimised Azure infrastructure",
       "60% improvement in incident response time with full observability",
-      "Standardized security and compliance across all projects",
+      "Standardised security and compliance across all projects",
       "Accelerated time-to-market for new features by 50%"
     ],
     "features": [
@@ -49,14 +44,10 @@
     "status": "Completed",
     "techStack": ["Azure OpenAI", "LangChain", ".NET", "Angular", "Azure Functions", "Cosmos DB", "Azure Service Bus", "Docker"],
     "image": "assets/images/projects/chatbot-banner.png",
-    "images": [
-      "assets/images/projects/chatbot-interface.png",
-      "assets/images/projects/chatbot-analytics.png",
-      "assets/images/projects/chatbot-admin.png"
-    ],
+    "images": [],
     "githubUrl": "",
     "liveUrl": "",
-    "videoUrl": "https://youtube.com/demo-video",
+    "videoUrl": "",
     "businessImpact": [
       "60% reduction in support ticket volume",
       "24/7 customer support availability",
@@ -79,39 +70,93 @@
     ]
   },
   {
-    "id": "real-time-analytics-platform",
-    "title": "Real-Time Analytics Platform",
-    "description": "A cloud-native analytics platform processing millions of events per day, providing real-time insights and reducing data processing latency by 80%.",
-    "longDescription": "Developed a scalable real-time analytics platform on Azure that ingests, processes, and visualizes streaming data from multiple sources. The system handles millions of events daily with sub-second latency.\n\nBuilt with event-driven architecture using Azure Service Bus and RabbitMQ for reliable message delivery. Data is processed through microservices and stored in MongoDB for fast querying. The Angular-based dashboard provides real-time visualizations and alerts.\n\nThe platform uses Kubernetes for orchestration and OpenTelemetry for comprehensive monitoring, ensuring high availability and performance at scale.",
+    "id": "okr-tracker-api",
+    "title": "OKR Tracker — Full-Stack Goal Management System",
+    "description": "A full-stack OKR (Objectives & Key Results) platform with JWT authentication, role-based access control, real-time progress tracking, and AI-generated weekly summaries.",
+    "longDescription": "Built a complete OKR management system from the ground up, covering the full stack from a .NET Core REST API to an Angular 17 frontend.\n\nThe backend implements JWT authentication using ASP.NET Identity with role-based access (admin vs. team member), and exposes endpoints for managing Objectives, Key Results, Check-ins, Teams, and AI-generated summaries. Entity Framework Core handles data persistence with SQL Server and code-first migrations.\n\nThe AI Summaries endpoint uses a language model to generate weekly progress digests for each team, turning raw check-in data into readable reports for stakeholders. The architecture follows clean REST conventions with controller separation and dependency injection throughout.",
     "category": "fullstack",
     "status": "In Progress",
-    "techStack": ["Angular", ".NET", "Azure (AKS)", "Kubernetes", "MongoDB", "RabbitMQ", "Azure Service Bus", "Docker", "OpenTelemetry", "SignalR"],
-    "image": "assets/images/projects/analytics-banner.png",
-    "images": [
-      "assets/images/projects/analytics-dashboard.png",
-      "assets/images/projects/analytics-realtime.png"
-    ],
-    "githubUrl": "https://github.com/yourusername/analytics-platform",
-    "liveUrl": "https://analytics-demo.azurewebsites.net",
+    "techStack": [".NET Core", "ASP.NET Identity", "Entity Framework Core", "SQL Server", "JWT", "Angular 17", "Swagger / OpenAPI", "C#"],
+    "image": "assets/images/projects/okr-banner.png",
+    "images": [],
+    "githubUrl": "https://github.com/Zakbhuwaan",
+    "liveUrl": "",
     "videoUrl": "",
     "businessImpact": [
-      "80% reduction in data processing latency",
-      "Processes 5+ million events per day",
-      "Real-time decision making capabilities",
-      "99.9% platform uptime",
-      "30% reduction in infrastructure costs through optimization"
+      "Centralises goal tracking across multiple teams in one platform",
+      "AI-generated weekly summaries save ~2h of reporting per team per week",
+      "Role-based access ensures data visibility is scoped correctly",
+      "Check-in audit trail gives full progress history per key result"
     ],
     "features": [
-      "Real-time event streaming with Azure Service Bus",
-      "Scalable microservices architecture on AKS",
-      "MongoDB for high-performance data storage",
-      "Angular dashboard with live data visualizations",
-      "SignalR for real-time web updates",
-      "Custom alerts and notifications",
-      "Multi-tenant architecture for data isolation",
-      "Advanced filtering and aggregation",
-      "Export capabilities (CSV, Excel, PDF)",
-      "Role-based access control"
+      "JWT authentication with ASP.NET Identity and role-based access",
+      "Full CRUD for Objectives, Key Results, Check-ins, and Teams",
+      "AI-generated weekly summary reports per team",
+      "Progress tracking with percentage completion per Key Result",
+      "Timestamped check-in history for full audit trail",
+      "Swagger / OpenAPI documentation for all endpoints",
+      "Code-first EF Core migrations for repeatable deployments",
+      "Clean REST architecture with separated controllers and DI"
+    ]
+  },
+  {
+    "id": "sentiment-recommendation-system",
+    "title": "Sentiment-Based Product Recommendation System",
+    "description": "A machine learning web app combining collaborative filtering with sentiment analysis to surface the products users are most likely to enjoy — filtering noise from reviews automatically.",
+    "longDescription": "Built as a GenAI capstone project, this Flask web application combines two distinct ML techniques: collaborative filtering (both user-based and item-based) to identify similar users and similar products, and sentiment analysis to rank recommendations by review quality.\n\nThe system pre-trains and serialises models using joblib — a TF-IDF vectoriser, a sentiment classifier (Logistic Regression + Naive Bayes + XGBoost ensemble), and user/item interaction matrices — so predictions are near-instant at request time without re-training.\n\nUsers enter a username, choose a recommendation mode, and receive a ranked list of products filtered to only include those with positive sentiment signals from other reviewers. The project was part of a structured ML curriculum and demonstrates end-to-end ML pipeline design: data cleaning, feature engineering, model training, serialisation, and Flask integration.",
+    "category": "ai",
+    "status": "Completed",
+    "techStack": ["Python", "Flask", "scikit-learn", "NLTK", "XGBoost", "Pandas", "NumPy", "joblib", "Jinja2", "HTML/CSS"],
+    "image": "assets/images/projects/recommendation-banner.png",
+    "images": [],
+    "githubUrl": "https://github.com/Zakbhuwaan",
+    "liveUrl": "",
+    "videoUrl": "",
+    "businessImpact": [
+      "Personalised recommendations outperform generic bestseller lists for known users",
+      "Sentiment filtering removes poorly-reviewed products even if behaviorally popular",
+      "Pre-serialised models deliver sub-100ms inference with no retraining overhead",
+      "Dual recommendation modes (user-based vs. item-based) cover cold-start and returning users"
+    ],
+    "features": [
+      "User-based collaborative filtering using cosine similarity on interaction matrices",
+      "Item-based collaborative filtering for product-to-product similarity",
+      "TF-IDF + Logistic Regression + XGBoost sentiment classification pipeline",
+      "Pre-trained models serialised with joblib for fast cold-start inference",
+      "Flask web interface with Jinja2 templating",
+      "Review preprocessing: stopword removal, lemmatisation, punctuation cleaning",
+      "Dual recommendation modes selectable at request time",
+      "Sentiment score filtering applied post-collaborative ranking"
+    ]
+  },
+  {
+    "id": "linkedin-post-generator",
+    "title": "LinkedIn Post Generator",
+    "description": "A Streamlit app that generates on-brand LinkedIn posts using Llama 3.3 70B via Groq, with few-shot examples drawn from real high-engagement posts.",
+    "longDescription": "A practical GenAI tool that generates LinkedIn posts on demand. The user selects a topic tag, a length (short / medium / long), and a language (English or Hinglish), and the app produces a post in seconds using Llama 3.3 70B served through the Groq inference API.\n\nThe quality of the output comes from few-shot prompting: the app maintains a curated dataset of real high-engagement LinkedIn posts tagged by topic and language. At generation time, it selects up to two matching examples and injects them into the prompt so the model learns the writing style, not just the topic.\n\nBuilt with LangChain for prompt construction and Streamlit for the interface. The architecture is simple but demonstrates the core pattern behind any production few-shot RAG application: retrieve relevant examples, inject context, generate.",
+    "category": "ai",
+    "status": "Completed",
+    "techStack": ["Python", "Streamlit", "LangChain", "Groq", "Llama 3.3 70B", "Few-Shot Prompting"],
+    "image": "assets/images/projects/post-generator-banner.png",
+    "images": [],
+    "githubUrl": "https://github.com/Zakbhuwaan",
+    "liveUrl": "",
+    "videoUrl": "",
+    "businessImpact": [
+      "Cuts time-to-draft LinkedIn post from 20 minutes to under 10 seconds",
+      "Few-shot examples from real posts ground output in proven writing styles",
+      "Hinglish support makes the tool useful for South Asian professional audiences",
+      "Demonstrates production few-shot RAG pattern at minimal infrastructure cost"
+    ],
+    "features": [
+      "Llama 3.3 70B via Groq for near-instant inference",
+      "Few-shot prompting with curated high-engagement post examples",
+      "Topic tag filtering to match relevant writing style examples",
+      "Length control: Short (1-5 lines), Medium (6-10), Long (11-15)",
+      "Language selector: English or Hinglish (Hindi-English mix)",
+      "LangChain prompt construction pipeline",
+      "Streamlit UI — zero frontend code required",
+      "Deployable to Streamlit Cloud with a single GROQ_API_KEY secret"
     ]
   }
 ]
