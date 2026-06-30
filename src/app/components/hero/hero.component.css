@@ -1,11 +1,12 @@
+/* Hero-scoped cursor — overrides global with JetBrains Mono underscore */
 .blinking-cursor {
-  animation: blink 1s steps(2, start) infinite;
-  font-weight: normal;
-  color: var(--accent);
+  animation: blink 1s step-end infinite;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 300;
+  color: #60A5FA;
 }
 
 @keyframes blink {
-  to {
-    visibility: hidden;
-  }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }

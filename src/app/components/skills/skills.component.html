@@ -1,12 +1,15 @@
 <section id="skills" class="relative py-20 bg-transparent" *ngIf="skillsData">
   <div class="max-w-7xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
-    <div class="text-center mb-16">
+    <div class="mb-16">
+      <div class="sys-eyebrow">
+        <span class="sys-eyebrow-comment">//</span>
+        <span>capabilities.overview</span>
+      </div>
       <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-        {{ skillsData.header.title }} <span class="text-accent">{{ skillsData.header.highlight }}</span> {{ skillsData.header.subtitle }}
+        {{ skillsData.header.title }} <span class="text-accent-light">{{ skillsData.header.highlight }}</span> {{ skillsData.header.subtitle }}
       </h2>
-      <div class="w-16 h-px bg-accent mx-auto"></div>
-      <p class="text-text-secondary mt-6 max-w-3xl mx-auto text-lg">
+      <p class="text-text-secondary max-w-3xl text-lg">
         {{ skillsData.header.description }}
       </p>
     </div>
@@ -31,7 +34,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <span *ngFor="let tech of vp.technologies"
-            class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs"
+            class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs font-mono"
           >
             {{ tech }}
           </span>

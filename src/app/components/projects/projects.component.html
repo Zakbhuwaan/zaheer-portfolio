@@ -1,13 +1,16 @@
 <section id="projects" class="relative py-20 bg-transparent">
   <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
-    <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-6">
+    <div class="mb-16">
+      <div class="sys-eyebrow">
+        <span class="sys-eyebrow-comment">//</span>
+        <span>selected.work</span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
         Featured Projects
       </h2>
-      <div class="w-16 h-px bg-accent mx-auto mb-6"></div>
-      <p class="text-text-secondary mt-6 max-w-2xl mx-auto text-lg leading-relaxed">
-        A showcase of my recent work in AI/ML, full-stack development, and innovative solutions that drive business value
+      <p class="text-text-secondary max-w-2xl text-lg leading-relaxed">
+        Recent work in AI/ML, cloud-native architecture, and full-stack engineering — all built for enterprise scale.
       </p>
     </div>
 
@@ -51,7 +54,7 @@
           <!-- Tech Stack -->
           <div class="flex flex-wrap gap-2 mb-6">
             <span *ngFor="let tech of project.techStack"
-              class="bg-dark-secondary text-text-secondary border border-border text-xs px-3 py-1 rounded">
+              class="bg-dark-secondary text-text-secondary border border-border text-xs px-3 py-1 rounded font-mono">
               {{ tech }}
             </span>
           </div>

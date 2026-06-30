@@ -1,64 +1,114 @@
-<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center text-center text-white pt-16">
-  <div class="relative z-10 max-w-4xl mx-auto px-4">
-    <!-- Professional Avatar -->
-    <div class="relative mb-8">
-      <div class="w-32 h-32 mx-auto rounded-full bg-dark-tertiary border border-border flex items-center justify-center">
-        <lucide-icon [img]="User" size="48" class="text-text-secondary"></lucide-icon>
+<section id="hero" class="relative min-h-screen flex items-center pt-20">
+  <!-- Background: subtle grid + radial gradient from left -->
+  <div class="absolute inset-0 hero-grid-bg"></div>
+  <div class="absolute inset-0 hero-radial-fade"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 w-full py-24">
+    <div class="flex flex-col lg:flex-row gap-16 lg:items-center">
+
+      <!-- Left: Identity + CTAs -->
+      <div class="flex-1">
+
+        <!-- Sys annotation eyebrow -->
+        <div class="sys-eyebrow">
+          <span class="sys-eyebrow-comment">//</span>
+          <span>ai.engineer — full.stack.architect</span>
+        </div>
+
+        <!-- Name — display typeface, stacked for impact -->
+        <h1 class="font-display font-bold text-text-primary leading-none mb-4"
+            style="font-size: clamp(3.5rem, 9vw, 7rem); letter-spacing: -0.04em;">
+          Zaheer<br>Khan
+        </h1>
+
+        <!-- Typing role line -->
+        <div class="h-9 flex items-center mb-8">
+          <p class="font-mono text-base flex items-center gap-1 text-accent-light">
+            <span class="text-text-muted select-none">›</span>
+            {{ displayedText }}<span class="blinking-cursor">_</span>
+          </p>
+        </div>
+
+        <!-- Positioning statement -->
+        <p class="text-text-secondary text-lg max-w-md mb-10 leading-relaxed">
+          Building enterprise AI systems and cloud-native applications on Azure.
+          France-based, delivering worldwide.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4">
+          <a href="assets/ZaheerKhalidKhan_CV.pdf" target="_blank" class="btn-primary">
+            <lucide-icon [img]="Download" size="16"></lucide-icon>
+            Download Resume
+          </a>
+          <a href="#contact" class="btn-minimal">
+            <lucide-icon [img]="ExternalLink" size="16"></lucide-icon>
+            Get in Touch
+          </a>
+        </div>
       </div>
-    </div>
 
-    <!-- Main Heading -->
-    <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-text-primary">
-      Zaheer Khan
-    </h1>
-
-    <!-- Dynamic Role Display -->
-    <div class="mb-6 h-16 flex items-center justify-center">
-      <p class="text-2xl md:text-3xl font-medium text-accent flex items-center">
-        {{ displayedText }}<span class="blinking-cursor ml-1">|</span>
-      </p>
-    </div>
-
-    <!-- Description -->
-    <p class="max-w-2xl mx-auto mb-12 text-lg md:text-xl text-text-secondary leading-relaxed">
-      Passionate about building intelligent systems and modern web applications.
-      Specialized in AI/ML solutions and full-stack development with a focus on scalable, user-centric design.
-    </p>
-
-    <!-- Action Buttons -->
-    <div class="flex flex-col sm:flex-row gap-4 mb-16 justify-center items-center">
-      <a
-        href="assets/ZaheerKhalidKhan_CV.pdf"
-        target="_blank"
-        class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 bg-accent text-white hover:bg-accent-hover border border-accent"
-      >
-        <lucide-icon [img]="Download" size="18"></lucide-icon>
-        Download Resume
-      </a>
-
-      <a
-        href="#contact"
-        class="min-w-[160px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium transition-all duration-200 text-text-primary border border-border hover:border-accent hover:text-accent"
-      >
-        <lucide-icon [img]="ExternalLink" size="18"></lucide-icon>
-        Contact Me
-      </a>
-    </div>
-
-    <!-- Quick Stats -->
-    <div class="grid grid-cols-3 gap-8 mt-12 max-w-2xl mx-auto">
-      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
-        <div class="text-3xl font-bold text-text-primary mb-1">5+</div>
-        <div class="text-sm text-text-secondary">Years</div>
+      <!-- Right: System status card (signature element) -->
+      <div class="lg:w-80 flex-shrink-0">
+        <div class="sys-card">
+          <div class="sys-card-header">
+            <span class="sys-dot" style="background:#FF5F56"></span>
+            <span class="sys-dot" style="background:#FFBD2E"></span>
+            <span class="sys-dot" style="background:#27C93F"></span>
+            <span class="sys-card-title">sys.status</span>
+          </div>
+          <div class="sys-card-body">
+            <div class="sys-row">
+              <span class="sys-key">availability</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val sys-val-green">open</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">location</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">France / Remote</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">response_time</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">&lt;48h</span>
+            </div>
+            <div class="sys-divider"></div>
+            <div class="sys-row">
+              <span class="sys-key">cloud</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">Azure (AKS)</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">backend</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">.NET Core</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">frontend</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">Angular 18</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">ai_stack</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val">Azure OpenAI</span>
+            </div>
+            <div class="sys-divider"></div>
+            <div class="sys-row">
+              <span class="sys-key">projects</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val sys-val-accent">50+</span>
+            </div>
+            <div class="sys-row">
+              <span class="sys-key">teams_served</span>
+              <span class="sys-arrow">→</span>
+              <span class="sys-val sys-val-accent">15+</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
-        <div class="text-3xl font-bold text-text-primary mb-1">50+</div>
-        <div class="text-sm text-text-secondary">Projects</div>
-      </div>
-      <div class="text-center p-6 bg-dark-tertiary rounded-lg border border-border hover:border-border-hover transition-colors">
-        <div class="text-3xl font-bold text-text-primary mb-1">15+</div>
-        <div class="text-sm text-text-secondary">Technologies</div>
-      </div>
+
     </div>
   </div>
 </section>

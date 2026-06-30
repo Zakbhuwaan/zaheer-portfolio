@@ -1,11 +1,14 @@
 <section id="about" class="relative py-20 bg-transparent">
   <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
-    <div class="text-center mb-16">
+    <div class="mb-16">
+      <div class="sys-eyebrow">
+        <span class="sys-eyebrow-comment">//</span>
+        <span>background.profile</span>
+      </div>
       <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
         About Me
       </h2>
-      <div class="w-16 h-px bg-accent mx-auto"></div>
     </div>
 
     <div class="grid lg:grid-cols-2 gap-12 items-start">
@@ -54,7 +57,7 @@
           <!-- Technologies -->
           <div class="flex flex-wrap gap-2">
             <div *ngFor="let tech of stack.technologies"
-              class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs">
+              class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs font-mono">
               {{ tech }}
             </div>
           </div>

@@ -1,13 +1,16 @@
 <section id="timeline" class="relative py-20 bg-transparent">
   <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
-    <div class="text-center mb-16">
+    <div class="mb-16">
+      <div class="sys-eyebrow">
+        <span class="sys-eyebrow-comment">//</span>
+        <span>career.timeline</span>
+      </div>
       <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-        My <span class="text-accent">Journey</span>
+        My <span class="text-accent-light">Journey</span>
       </h2>
-      <div class="w-16 h-px bg-accent mx-auto"></div>
-      <p class="text-text-secondary mt-6 max-w-2xl mx-auto text-lg">
-        A timeline of my professional growth, achievements, and the experiences that shaped my expertise
+      <p class="text-text-secondary max-w-2xl text-lg">
+        Professional milestones and the experiences that shaped my expertise in AI, cloud, and full-stack engineering.
       </p>
     </div>
 
@@ -82,7 +85,7 @@
                   </h4>
                   <div class="flex flex-wrap gap-2">
                     <span *ngFor="let tech of item.technologies"
-                          class="px-3 py-1 bg-dark-secondary text-text-secondary text-xs font-medium rounded border border-border">
+                          class="px-3 py-1 bg-dark-secondary text-text-secondary text-xs font-mono rounded border border-border">
                       {{ tech }}
                     </span>
                   </div>
