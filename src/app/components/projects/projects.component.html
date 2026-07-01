@@ -60,7 +60,18 @@
           </div>
         </div>
 
-        <div class="p-6 pt-0 flex justify-end">
+        <div class="p-6 pt-0 flex items-center gap-3 justify-end">
+          <!-- Live Demo -->
+          <a
+            *ngIf="project.liveUrl"
+            [href]="project.liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white transition-all duration-200 rounded-lg"
+          >
+            <lucide-icon [img]="ExternalLink" size="16"></lucide-icon>
+            Live Demo
+          </a>
           <!-- View Details -->
           <a
             [routerLink]="['/projects', project.category, project.id]"
