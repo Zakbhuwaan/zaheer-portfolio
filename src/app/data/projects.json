@@ -132,31 +132,62 @@
   {
     "id": "linkedin-post-generator",
     "title": "LinkedIn Post Generator",
-    "description": "A Streamlit app that generates on-brand LinkedIn posts using Llama 3.3 70B via Groq, with few-shot examples drawn from real high-engagement posts.",
-    "longDescription": "A practical GenAI tool that generates LinkedIn posts on demand. The user selects a topic tag, a length (short / medium / long), and a language (English or Hinglish), and the app produces a post in seconds using Llama 3.3 70B served through the Groq inference API.\n\nThe quality of the output comes from few-shot prompting: the app maintains a curated dataset of real high-engagement LinkedIn posts tagged by topic and language. At generation time, it selects up to two matching examples and injects them into the prompt so the model learns the writing style, not just the topic.\n\nBuilt with LangChain for prompt construction and Streamlit for the interface. The architecture is simple but demonstrates the core pattern behind any production few-shot RAG application: retrieve relevant examples, inject context, generate.",
+    "description": "A Streamlit app that generates on-brand LinkedIn posts using Llama 3.3 70B via Groq, with tone selection, few-shot style examples, 3-variant generation, and a live character counter.",
+    "longDescription": "A practical GenAI tool that generates LinkedIn posts on demand. Pick a topic (from a curated list or type your own), choose length, language, tone, and whether to include emojis and hashtags — and the app streams a post in seconds using Llama 3.3 70B via Groq.\n\nThe quality comes from few-shot prompting: a dataset of real high-engagement posts is filtered by tag, language, and length at generation time, and up to two matching examples are injected into the prompt so the model learns the writing style, not just the topic.\n\nFeatures include tone selection (Professional / Storytelling / Contrarian / Inspirational), 3-variant generation with tabs, a live character counter against LinkedIn's 3,000-char limit, copy-to-clipboard, and per-session post history.",
     "category": "ai",
     "status": "Completed",
     "techStack": ["Python", "Streamlit", "LangChain", "Groq", "Llama 3.3 70B", "Few-Shot Prompting"],
     "image": "assets/images/projects/post-generator-banner.png",
     "images": [],
+    "githubUrl": "https://github.com/Zakbhuwaan/linkedin-post-generator",
+    "liveUrl": "https://auto-post-linkedin.streamlit.app",
+    "videoUrl": "",
+    "businessImpact": [
+      "Cuts time-to-draft a LinkedIn post from 20 minutes to under 10 seconds",
+      "Few-shot examples from real posts ground output in proven writing styles",
+      "Tone selector produces meaningfully different posts for different audiences",
+      "Hinglish support makes the tool useful for South Asian professional audiences",
+      "3-variant generation lets users pick the best angle without regenerating blind"
+    ],
+    "features": [
+      "Llama 3.3 70B via Groq for near-instant streaming inference",
+      "Few-shot prompting with curated high-engagement post examples",
+      "Tone selector: Professional, Storytelling, Contrarian, Inspirational",
+      "Custom topic input — not limited to preset tags",
+      "Generate 3 variants simultaneously and pick the best",
+      "Live character counter with colour-coded LinkedIn limit warning",
+      "Emoji and hashtag toggles",
+      "Copy-to-clipboard built into output block",
+      "Per-session post history (last 5 posts)"
+    ]
+  },
+  {
+    "id": "deadlift-rep-counter",
+    "title": "AI Deadlift Rep Counter",
+    "description": "A real-time desktop app that uses MediaPipe pose estimation and a trained ML classifier to count deadlift reps from a webcam feed — no wearable required.",
+    "longDescription": "Built a computer vision application that counts deadlift repetitions in real time using a webcam. The system uses Google's MediaPipe to extract 33 body landmark coordinates per frame, then feeds those coordinates into a pre-trained Random Forest classifier to predict the stage of the lift (up vs. down).\n\nA simple state machine tracks transitions between stages to increment the rep counter, making it robust to partial reps and noise. The desktop GUI is built with Tkinter and CustomTkinter, displaying the live webcam feed alongside the current class label, rep count, and model confidence score.\n\nThe project demonstrates the core pattern behind any pose-estimation fitness app: landmark extraction → feature engineering → classification → state machine → UI feedback.",
+    "category": "ai",
+    "status": "Completed",
+    "techStack": ["Python", "MediaPipe", "OpenCV", "scikit-learn", "Tkinter", "CustomTkinter", "Pandas", "NumPy"],
+    "image": "assets/images/projects/deadlift-banner.png",
+    "images": [],
     "githubUrl": "https://github.com/Zakbhuwaan",
     "liveUrl": "",
     "videoUrl": "",
     "businessImpact": [
-      "Cuts time-to-draft LinkedIn post from 20 minutes to under 10 seconds",
-      "Few-shot examples from real posts ground output in proven writing styles",
-      "Hinglish support makes the tool useful for South Asian professional audiences",
-      "Demonstrates production few-shot RAG pattern at minimal infrastructure cost"
+      "Counts reps hands-free with no wearable or gym equipment needed",
+      "Model confidence score shown live so users know when tracking is reliable",
+      "Demonstrates full ML pipeline: data collection, landmark extraction, training, real-time inference"
     ],
     "features": [
-      "Llama 3.3 70B via Groq for near-instant inference",
-      "Few-shot prompting with curated high-engagement post examples",
-      "Topic tag filtering to match relevant writing style examples",
-      "Length control: Short (1-5 lines), Medium (6-10), Long (11-15)",
-      "Language selector: English or Hinglish (Hindi-English mix)",
-      "LangChain prompt construction pipeline",
-      "Streamlit UI — zero frontend code required",
-      "Deployable to Streamlit Cloud with a single GROQ_API_KEY secret"
+      "MediaPipe Pose for real-time 33-point body landmark extraction",
+      "Random Forest classifier trained on labelled webcam footage",
+      "Stage detection (up/down) with state-machine rep counting",
+      "Live webcam feed with landmark overlay via OpenCV",
+      "Confidence score displayed per frame",
+      "Reset button for new sets",
+      "Dark-mode GUI with Tkinter + CustomTkinter",
+      "Runs fully offline — no API calls"
     ]
   }
 ]
