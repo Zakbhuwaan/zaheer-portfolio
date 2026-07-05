@@ -25,10 +25,10 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   displayedText = '';
   private roles = [
-    'AI/ML Engineer',
+    'GenAI Engineer',
     'Full-Stack Developer',
-    'Software Architect',
-    'Tech Innovator'
+    'AI/ML Engineer',
+    '.NET & Angular Developer'
   ];
   private currentRoleIndex = 0;
   private currentCharIndex = 0;

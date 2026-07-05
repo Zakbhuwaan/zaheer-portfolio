@@ -12,11 +12,11 @@
       "title": "AI & Automation Solutions",
       "description": "Automate repetitive tasks, predict customer behavior, and unlock insights from your data with custom AI solutions that save time and increase revenue.",
       "benefits": [
-        "Reduce operational costs by up to 40%",
-        "Predictive analytics for better decision making",
-        "Custom chatbots and intelligent assistants"
+        "GenAI tools built with MCP server architecture and LangChain",
+        "Fast LLM inference via Groq for real-time features",
+        "Custom content generation and automation assistants"
       ],
-      "technologies": ["Azure OpenAI Foundry", "LangChain", "RabbitMQ", "Service Bus"],
+      "technologies": ["MCP Server", "LangChain", "Groq / Llama 3.3", "Azure AI"],
       "colorScheme": {
         "gradient": "from-blue-500/10 to-purple-600/10",
         "border": "border-blue-500/20",
@@ -34,11 +34,11 @@
       "title": "Enterprise Web Applications",
       "description": "Scalable, secure web applications that streamline your business processes and provide exceptional user experiences across all devices.",
       "benefits": [
-        "99.9% uptime with cloud infrastructure",
+        "Role-based access control (RBAC) built in from day one",
         "Mobile-responsive design for all devices",
-        "Advanced security and data protection"
+        "Clean REST API architecture with EF Core"
       ],
-      "technologies": ["Angular", ".NET", "Angular Material 3", "Nx Monorepo", "Storybook"],
+      "technologies": ["Angular", ".NET", "MongoDB", "SQL Server"],
       "colorScheme": {
         "gradient": "from-emerald-500/10 to-teal-600/10",
         "border": "border-emerald-500/20",
@@ -56,11 +56,11 @@
       "title": "Cloud & DevOps Excellence",
       "description": "Modernize your infrastructure with Azure cloud solutions, containerization, and observability tools that ensure reliability and scalability.",
       "benefits": [
-        "Azure Kubernetes Service (AKS) deployment",
-        "Containerization with Docker & Kubernetes",
-        "Full observability with OpenTelemetry"
+        "CI/CD pipelines with Azure DevOps",
+        "Azure App Services deployment and scaling",
+        "NuGet-packaged, reusable framework components"
       ],
-      "technologies": ["Azure (AKS)", "Kubernetes", "Docker", "OpenTelemetry", "MongoDB"],
+      "technologies": ["Azure App Services", "Azure DevOps", "SQL Server", "MongoDB"],
       "colorScheme": {
         "gradient": "from-purple-500/10 to-pink-600/10",
         "border": "border-purple-500/20",
@@ -77,23 +77,23 @@
     "title": "Proven Results That Matter",
     "metrics": [
       {
-        "value": "40%",
-        "label": "Average Cost Reduction",
+        "value": "5+",
+        "label": "Projects Delivered",
         "color": "text-blue-400"
       },
       {
-        "value": "99.9%",
-        "label": "System Uptime",
+        "value": "2",
+        "label": "Professional Certifications",
         "color": "text-emerald-400"
       },
       {
-        "value": "3x",
-        "label": "Faster Development",
+        "value": "<24h",
+        "label": "Average Response Time",
         "color": "text-purple-400"
       },
       {
         "value": "100%",
-        "label": "Client Satisfaction",
+        "label": "Remote-Ready",
         "color": "text-pink-400"
       }
     ]

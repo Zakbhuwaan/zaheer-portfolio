@@ -28,22 +28,22 @@ export class AboutComponent implements OnInit {
     {
       icon: this.Code,
       title: 'Frontend Development',
-      technologies: ['Angular', 'TypeScript', 'Angular Material 3', 'Storybook', 'Nx Monorepo']
+      technologies: ['Angular (Monorepo Architecture)', 'TypeScript', 'JavaScript', 'RESTful APIs']
     },
     {
       icon: this.Server,
       title: 'Backend & APIs',
-      technologies: ['.NET', 'Node.js', 'RabbitMQ', 'Azure Service Bus', 'RESTful APIs']
+      technologies: ['.NET / ASP.NET Core Web API', 'C#', 'Entity Framework Core', 'NUnit']
     },
     {
       icon: this.Brain,
-      title: 'AI & Automation',
-      technologies: ['Azure OpenAI Foundry', 'LangChain', 'Intelligent Workflows', 'ChatGPT API']
+      title: 'AI & GenAI',
+      technologies: ['MCP Server Integration', 'LangChain', 'Groq / Llama 3.3', 'Azure AI-900']
     },
     {
       icon: this.Database,
-      title: 'Cloud & DevOps',
-      technologies: ['Azure (AKS)', 'Kubernetes', 'Docker', 'MongoDB', 'OpenTelemetry']
+      title: 'Cloud & Data',
+      technologies: ['Azure App Services', 'Azure DevOps', 'SQL Server', 'MongoDB']
     }
   ];
 

@@ -1,63 +1,65 @@
 [
   {
-    "year": "2023-Present",
-    "role": "Senior Software Engineer - Microservices",
-    "company": "France-Based IT Consultancy (MNC)",
+    "year": "Nov 2025 - Present",
+    "role": "Junior Fullstack Developer",
+    "company": "Capgemini (SLB Client Project)",
+    "location": "Mumbai, India",
+    "type": "work",
+    "icon": "Briefcase",
+    "description": "Developing a scalable .NET microservice for enterprise-grade user registration, login, and permission management for a global client engagement.",
+    "achievements": [
+      "Designed modular services exported through adapters and REST APIs for distributed enterprise applications",
+      "Integrated MongoDB for user persistence, metadata handling, and session management",
+      "Implemented Role-Based Access Control (RBAC) ensuring secure authorization across systems",
+      "Delivered reusable framework components as NuGet packages within an Angular monorepo ecosystem",
+      "Managed CI/CD pipelines and cloud deployments using Azure DevOps and Azure App Services"
+    ],
+    "technologies": [".NET", "MongoDB", "REST APIs", "RBAC", "NuGet", "Angular", "Azure DevOps", "Azure App Services"]
+  },
+  {
+    "year": "Jul 2025 - Nov 2025",
+    "role": "GenAI Team Lead",
+    "company": "Capgemini (Internal Leadership Dashboard Project)",
+    "location": "Mumbai, India",
+    "type": "work",
+    "icon": "Briefcase",
+    "description": "Designed and developed an internal analytics dashboard using .NET Web API and Angular, with MCP server architecture for secure inter-service communication.",
+    "achievements": [
+      "Integrated MCP server architecture for secure inter-service communication and modular system design",
+      "Designed hybrid data storage solutions using Azure SQL and MongoDB for structured and semi-structured reporting data",
+      "Implemented authentication modules, reporting dashboards, and real-time monitoring features",
+      "Established CI/CD pipelines using Azure DevOps and deployed services via Azure App Services"
+    ],
+    "technologies": [".NET", "Angular", "MCP Server Integration", "Azure SQL", "MongoDB", "Azure DevOps", "Azure App Services"]
+  },
+  {
+    "year": "2024",
+    "role": "Fullstack Developer",
+    "company": "AEC India",
     "location": "Remote",
     "type": "work",
     "icon": "Briefcase",
-    "description": "Architected and developed an enterprise-grade baseline framework using microservices architecture that serves as the organization's standard template for building scalable applications across multiple business units.",
+    "description": "Remote freelance engagement building AEC India's company landing page in Angular, showcasing their portfolio of completed work to prospective clients.",
     "achievements": [
-      "Reduced new project setup time by 70% through reusable framework",
-      "Enabled 15+ development teams to build consistent, enterprise-ready applications",
-      "Decreased operational costs by 40% through optimized Azure infrastructure and microservices",
-      "Implemented full observability with OpenTelemetry, improving incident response by 60%"
+      "Designed and developed the company landing page from scratch using Angular",
+      "Built a portfolio/showcase section highlighting AEC India's completed projects and services",
+      "Worked directly with the client on requirements and revisions as a remote freelancer"
     ],
-    "technologies": [".NET", "Angular", "Azure (AKS)", "Kubernetes", "Docker", "MongoDB", "RabbitMQ", "Azure Service Bus", "Azure OpenAI", "OpenTelemetry", "Nx Monorepo", "Angular Material 3"]
+    "technologies": ["Angular", "TypeScript", "HTML/CSS"]
   },
   {
-    "year": "2023",
-    "role": "AI/ML Engineer",
-    "company": "Tech Innovations Lab",
-    "location": "San Francisco, CA",
-    "type": "work",
-    "icon": "Code",
-    "description": "Developed and deployed machine learning models for predictive analytics and automation. Built data pipelines and implemented AI solutions for business optimization.",
-    "achievements": [
-      "Reduced operational costs by 35%",
-      "Deployed 8 ML models to production",
-      "Automated 15+ business processes"
-    ],
-    "technologies": ["Python", "TensorFlow", "Docker", "Kubernetes"]
-  },
-  {
-    "year": "2022",
-    "role": "Frontend Developer",
-    "company": "Digital Solutions Inc",
-    "location": "New York, NY",
-    "type": "work",
-    "icon": "Briefcase",
-    "description": "Created responsive and interactive user interfaces for web applications. Collaborated with UX designers to implement pixel-perfect designs and enhance user experience.",
-    "achievements": [
-      "Improved user engagement by 50%",
-      "Built 12+ responsive web applications",
-      "Optimized page load times by 60%"
-    ],
-    "technologies": ["React", "TypeScript", "Tailwind CSS", "Firebase"]
-  },
-  {
-    "year": "2021",
-    "role": "Computer Science Degree",
-    "company": "University of Technology",
+    "year": "Dec 2021 - Jul 2025",
+    "role": "B.Tech in Artificial Intelligence and Machine Learning",
+    "company": "University of Mumbai",
     "location": "Mumbai, India",
     "type": "education",
     "icon": "GraduationCap",
-    "description": "Bachelor of Technology in Computer Science Engineering with specialization in Artificial Intelligence and Machine Learning.",
+    "description": "Bachelor of Technology in Artificial Intelligence and Machine Learning, graduating with an 8.2 CGPA.",
     "achievements": [
-      "Graduated Magna Cum Laude (GPA: 3.8/4.0)",
-      "Published 2 research papers",
-      "Led university coding club"
+      "Completed a Fullstack Web Development Bootcamp (Angela Yu, Udemy) alongside the degree",
+      "MongoDB SI Associate Certification (MongoDB Partner Program)",
+      "Microsoft Azure AI-900: Azure AI Fundamentals"
     ],
-    "technologies": ["Data Structures", "Algorithms", "AI/ML", "Software Engineering"]
+    "technologies": ["Python", "C#", "SQL", "Git"]
   }
 ]

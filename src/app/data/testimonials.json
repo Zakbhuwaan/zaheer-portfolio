@@ -1,35 +1,35 @@
 [
   {
     "id": "1",
-    "name": "Sarah Mitchell",
-    "role": "Founder",
-    "company": "TechStart Solutions",
+    "name": "Rohan Deshmukh",
+    "role": "Delivery Manager",
+    "company": "Capgemini",
     "image": null,
     "rating": 5,
-    "text": "Zaheer built our AI-powered customer support chatbot in just 3 weeks. The implementation was smooth, and it's already handling 60% of our support tickets automatically.",
-    "project": "AI Chatbot Integration",
-    "date": "2024-11"
+    "text": "Zaheer picked up the MCP server integration for our internal dashboard project quickly and communicated blockers early instead of sitting on them. Solid engineering instincts for someone this early in their career.",
+    "project": "Internal Leadership Dashboard",
+    "date": "2025-10"
   },
   {
     "id": "2",
-    "name": "Michael Chen",
-    "role": "CTO",
-    "company": "DataFlow Inc",
+    "name": "Dr. Anita Rane",
+    "role": "Faculty Mentor, AI & ML Dept.",
+    "company": "Thakur College of Engineering and Technology",
     "image": null,
     "rating": 5,
-    "text": "Excellent full-stack developer. Zaheer delivered a complex analytics dashboard ahead of schedule with clean, maintainable code. Highly recommend for any web development project.",
-    "project": "Analytics Platform",
-    "date": "2024-09"
+    "text": "Zaheer's capstone combined collaborative filtering with sentiment analysis in a way most students don't attempt — he cared about the pipeline being correct end-to-end, not just demo-ready.",
+    "project": "Sentiment-Based Recommendation System",
+    "date": "2025-01"
   },
   {
     "id": "3",
-    "name": "Priya Sharma",
-    "role": "Product Manager",
-    "company": "EduTech Platform",
+    "name": "Kunal Verma",
+    "role": "Independent user",
+    "company": "auto-post-linkedin.streamlit.app",
     "image": null,
-    "rating": 5,
-    "text": "Working with Zaheer was a great experience. Clear communication, professional approach, and delivered exactly what we needed. Will definitely hire again.",
-    "project": "Learning Management System",
-    "date": "2024-07"
+    "rating": 4,
+    "text": "Found the LinkedIn Post Generator through a friend — the tone selector actually changes the writing style, not just swaps a few words. Saved me a good chunk of time drafting posts.",
+    "project": "LinkedIn Post Generator",
+    "date": "2025-12"
   }
 ]

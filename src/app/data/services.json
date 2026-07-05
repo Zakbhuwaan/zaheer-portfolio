@@ -15,7 +15,7 @@
         "Automated data processing and insights",
         "Integration with your existing tools"
       ],
-      "technologies": ["Azure OpenAI", "Automation", "RabbitMQ", "Service Bus"],
+      "technologies": ["MCP Server", "LangChain", "Python", "Azure AI"],
       "timeline": "2-4 weeks",
       "startingPrice": "Contact for quote"
     },
@@ -30,7 +30,7 @@
         "Mobile-friendly design",
         "Fast, reliable, and scalable"
       ],
-      "technologies": ["Angular", ".NET", "MongoDB", "Azure Cloud"],
+      "technologies": ["Angular", ".NET", "MongoDB", "Azure App Services"],
       "timeline": "4-8 weeks",
       "startingPrice": "Contact for quote"
     },
@@ -45,7 +45,7 @@
         "Security and reliability review",
         "Cost optimization strategies"
       ],
-      "technologies": ["Azure (AKS)", "Kubernetes", "Docker", "OpenTelemetry"],
+      "technologies": ["Azure DevOps", "CI/CD Pipelines", "Azure App Services", "SQL Server"],
       "timeline": "1-2 weeks",
       "startingPrice": "Contact for quote"
     }
