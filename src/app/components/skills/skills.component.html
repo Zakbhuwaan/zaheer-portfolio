@@ -1,68 +1,39 @@
 <section id="skills" class="relative py-20 bg-transparent" *ngIf="skillsData">
-  <div class="max-w-7xl mx-auto px-4 relative z-10">
+  <div class="max-w-6xl mx-auto px-4 relative z-10">
     <!-- Section Header -->
     <div class="mb-16">
       <div class="sys-eyebrow">
         <span class="sys-eyebrow-comment">//</span>
-        <span>capabilities.overview</span>
+        <span>stack.overview</span>
       </div>
       <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4">
-        {{ skillsData.header.title }} <span class="text-accent-light">{{ skillsData.header.highlight }}</span> {{ skillsData.header.subtitle }}
+        {{ skillsData.header.title }} <span class="text-accent-light">{{ skillsData.header.highlight }}</span>
       </h2>
-      <p class="text-text-secondary max-w-3xl text-lg">
+      <p class="text-text-secondary max-w-2xl text-lg">
         {{ skillsData.header.description }}
       </p>
     </div>
 
-    <!-- Main Value Propositions -->
-    <div class="grid lg:grid-cols-3 gap-6 mb-20">
-      <div *ngFor="let vp of skillsData.valuePropositions"
-        class="group relative bg-dark-tertiary border border-border hover:border-border-hover transition-all duration-200 rounded-lg p-8"
+    <!-- Skill Groups -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let group of skillsData.groups"
+        class="bg-dark-tertiary border border-border hover:border-border-hover transition-all duration-200 rounded-lg p-6"
       >
-        <div class="w-14 h-14 bg-dark-secondary border border-border rounded-lg flex items-center justify-center mb-6">
-          <lucide-icon [img]="getIconForName(vp.icon)" size="28" class="text-text-secondary"></lucide-icon>
-        </div>
-        <h3 class="text-2xl font-bold text-text-primary mb-4">{{ vp.title }}</h3>
-        <p class="text-text-secondary mb-6 leading-relaxed">
-          {{ vp.description }}
-        </p>
-        <div class="space-y-3 mb-6">
-          <div *ngFor="let benefit of vp.benefits" class="flex items-start">
-            <div class="w-1.5 h-1.5 bg-accent rounded-full mt-2 mr-3 flex-shrink-0"></div>
-            <span class="text-text-secondary text-sm">{{ benefit }}</span>
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 bg-dark-secondary border border-border rounded-lg flex items-center justify-center">
+            <lucide-icon [img]="getIconForName(group.icon)" size="18" class="text-text-secondary"></lucide-icon>
           </div>
+          <h3 class="text-text-primary font-semibold">{{ group.title }}</h3>
         </div>
         <div class="flex flex-wrap gap-2">
-          <span *ngFor="let tech of vp.technologies"
-            class="bg-dark-secondary text-text-secondary border border-border px-3 py-1 rounded text-xs font-mono"
+          <span *ngFor="let skill of group.skills; let si = index"
+            class="animate-fade-up bg-dark-secondary text-text-secondary border border-border hover:border-accent-light hover:text-accent-light transition-colors px-3 py-1.5 rounded text-xs font-mono"
+            [style.animation-delay]="(si * 60) + 'ms'"
           >
-            {{ tech }}
+            {{ skill }}
           </span>
         </div>
       </div>
-    </div>
-
-    <!-- Results Section -->
-    <div class="bg-dark-tertiary border border-border rounded-lg p-8 mb-16">
-      <h3 class="text-3xl font-bold text-text-primary text-center mb-8">{{ skillsData.results.title }}</h3>
-      <div class="grid md:grid-cols-4 gap-8">
-        <div *ngFor="let metric of skillsData.results.metrics" class="text-center">
-          <div class="text-4xl font-bold text-text-primary mb-2">{{ metric.value }}</div>
-          <div class="text-text-secondary text-sm">{{ metric.label }}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA Section -->
-    <div class="text-center">
-      <h3 class="text-2xl font-bold text-text-primary mb-4">{{ skillsData.cta.title }}</h3>
-      <p class="text-text-secondary mb-8 max-w-2xl mx-auto">
-        {{ skillsData.cta.description }}
-      </p>
-      <button class="inline-flex items-center gap-2 bg-accent hover:bg-accent-hover text-white font-medium px-8 py-3 rounded-lg transition-all duration-200 border border-accent">
-        <lucide-icon [img]="getIconForName('Mail')" size="18"></lucide-icon>
-        {{ skillsData.cta.buttonText }}
-      </button>
     </div>
   </div>
 </section>

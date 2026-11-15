@@ -1,7 +1,7 @@
 {
   "header": {
     "title": "Services",
-    "subtitle": "Business solutions that help you grow faster and work smarter"
+    "subtitle": "I find the gap in your business that's costing you time or customers, build the system that closes it, and stay on to keep it running."
   },
   "services": [
     {
@@ -71,7 +71,7 @@
       {
         "number": "04",
         "title": "Delivery",
-        "description": "Final testing, deployment, documentation, and knowledge transfer to your team."
+        "description": "Final testing, deployment, documentation, and knowledge transfer to your team — with an optional retainer if you want ongoing support after launch."
       }
     ]
   },

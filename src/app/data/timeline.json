@@ -56,9 +56,8 @@
     "icon": "GraduationCap",
     "description": "Bachelor of Technology in Artificial Intelligence and Machine Learning, graduating with an 8.2 CGPA.",
     "achievements": [
-      "Completed a Fullstack Web Development Bootcamp (Angela Yu, Udemy) alongside the degree",
-      "MongoDB SI Associate Certification (MongoDB Partner Program)",
-      "Microsoft Azure AI-900: Azure AI Fundamentals"
+      "Coursework spanning machine learning, data structures, and distributed systems",
+      "Built a capstone sentiment-based recommendation system combining collaborative filtering with sentiment analysis"
     ],
     "technologies": ["Python", "C#", "SQL", "Git"]
   }

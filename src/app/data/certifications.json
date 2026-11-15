@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mongodb-si-associate",
+    "title": "MongoDB SI Associate Certification",
+    "issuer": "MongoDB",
+    "program": "Partner Program",
+    "date": "Jan 2026",
+    "description": "Validated expertise in MongoDB data modeling, indexing, querying, and performance optimization."
+  },
+  {
+    "id": "azure-ai-900",
+    "title": "Microsoft Azure AI-900: Azure AI Fundamentals",
+    "issuer": "Microsoft",
+    "program": "Microsoft Platform",
+    "date": "Jan 2026",
+    "description": "Certified in foundational AI concepts and Azure AI services including ML, NLP, and Computer Vision."
+  },
+  {
+    "id": "fullstack-bootcamp",
+    "title": "Fullstack Web Development Bootcamp",
+    "issuer": "Angela Yu",
+    "program": "Udemy",
+    "date": "Dec 2023 – Jan 2024",
+    "description": "Completed comprehensive training covering front-end and back-end development fundamentals."
+  }
+]

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HlmButtonDirective } from '@spartan-ng/ui-button-helm';
-import { LucideAngularModule, Brain, Monitor, Zap, Code, Database, Globe, Cpu, Shield, BarChart3, Rocket, Mail } from 'lucide-angular';
+import { LucideAngularModule, Code, Layers, Database, Cloud, Network, Wrench } from 'lucide-angular';
 import { SkillsData } from '../../data/skills.model';
 import { DataService } from '../../services/data.service';
 
@@ -10,7 +9,6 @@ import { DataService } from '../../services/data.service';
   standalone: true,
   imports: [
     CommonModule,
-    HlmButtonDirective,
     LucideAngularModule
   ],
   templateUrl: './skills.component.html',
@@ -18,16 +16,11 @@ import { DataService } from '../../services/data.service';
 })
 export class SkillsComponent implements OnInit {
   readonly Code = Code;
+  readonly Layers = Layers;
   readonly Database = Database;
-  readonly Globe = Globe;
-  readonly Cpu = Cpu;
-  readonly Shield = Shield;
-  readonly BarChart3 = BarChart3;
-  readonly Brain = Brain;
-  readonly Monitor = Monitor;
-  readonly Zap = Zap;
-  readonly Rocket = Rocket;
-  readonly Mail = Mail;
+  readonly Cloud = Cloud;
+  readonly Network = Network;
+  readonly Wrench = Wrench;
 
   skillsData?: SkillsData;
 
@@ -41,17 +34,12 @@ export class SkillsComponent implements OnInit {
 
   getIconForName(iconName: string) {
     switch (iconName) {
-      case 'Brain': return this.Brain;
-      case 'Monitor': return this.Monitor;
-      case 'Zap': return this.Zap;
-      case 'Mail': return this.Mail;
       case 'Code': return this.Code;
+      case 'Layers': return this.Layers;
       case 'Database': return this.Database;
-      case 'Globe': return this.Globe;
-      case 'Cpu': return this.Cpu;
-      case 'Shield': return this.Shield;
-      case 'BarChart3': return this.BarChart3;
-      case 'Rocket': return this.Rocket;
+      case 'Cloud': return this.Cloud;
+      case 'Network': return this.Network;
+      case 'Wrench': return this.Wrench;
       default: return this.Code;
     }
   }

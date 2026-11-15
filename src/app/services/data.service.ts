@@ -6,11 +6,13 @@ import { SkillsData } from '../data/skills.model';
 import { TimelineEntry } from '../data/timeline.model';
 import { ServicesData } from '../data/services.model';
 import { Testimonial } from '../data/testimonials.model';
+import { Certification } from '../data/certifications.model';
 import projectsData from '../data/projects.json';
 import skillsData from '../data/skills.json';
 import timelineData from '../data/timeline.json';
 import servicesData from '../data/services.json';
 import testimonialsData from '../data/testimonials.json';
+import certificationsData from '../data/certifications.json';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +23,7 @@ export class DataService {
   private timelineSubject = new BehaviorSubject<TimelineEntry[]>(timelineData as TimelineEntry[]);
   private servicesSubject = new BehaviorSubject<ServicesData>(servicesData as ServicesData);
   private testimonialsSubject = new BehaviorSubject<Testimonial[]>(testimonialsData as Testimonial[]);
+  private certificationsSubject = new BehaviorSubject<Certification[]>(certificationsData as Certification[]);
 
   /**
    * Get all projects as an Observable
@@ -150,5 +153,12 @@ export class DataService {
    */
   getTestimonials(): Observable<Testimonial[]> {
     return this.testimonialsSubject.asObservable();
+  }
+
+  /**
+   * Get all certifications
+   */
+  getCertifications(): Observable<Certification[]> {
+    return this.certificationsSubject.asObservable();
   }
 }

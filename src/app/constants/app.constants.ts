@@ -3,10 +3,11 @@
  */
 
 export const APP_CONSTANTS = {
+  COMPANY_NAME: 'Praxis North',
   EMAIL: 'zaheerkhan.khalid@proton.me',
   CV_PATH: 'assets/ZaheerKhalidKhan_CV.pdf',
-  GITHUB_URL: 'https://github.com/zaheerkhan',
-  LINKEDIN_URL: 'https://linkedin.com/in/zaheerkhan',
+  GITHUB_URL: 'https://github.com/Zakbhuwaan',
+  LINKEDIN_URL: 'https://www.linkedin.com/in/zaheer-khan77',
 } as const;
 
 export const PROJECT_CATEGORIES = ['ai', 'fullstack'] as const;
