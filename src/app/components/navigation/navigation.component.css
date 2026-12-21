@@ -1,9 +1,0 @@
-html {
-  scroll-behavior: smooth;
-}
-
-.nav-backdrop {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background-color: rgba(12, 14, 20, 0.88);
-}
