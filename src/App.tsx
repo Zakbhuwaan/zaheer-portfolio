@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { ArrowUpRightIcon, ArrowDownTrayIcon, Bars2Icon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
+import { ArrowUpRightIcon, ArrowDownTrayIcon, Bars2Icon, ClipboardDocumentIcon, CheckIcon, SunIcon, MoonIcon, BriefcaseIcon, EnvelopeIcon, ArrowUpIcon, EllipsisHorizontalIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { TextGenerateEffect } from '@/components/ui/text-generate-effect';
 import { identity, projects as olderProjects } from '@/data';
 import { useScrollMotion } from '@/hooks/use-scroll-motion';
+import { usePagePosition } from '@/hooks/use-page-position';
 
 type Case = {
   id: string; title: string; category: string; slug?: string; type: string; description: string;
@@ -75,11 +76,20 @@ function fromLocation(): Case | null {
 function pathFor(item: Case) { return `/projects/${item.slug ?? item.category}/${item.id}`; }
 function Header() {
   const [open, setOpen] = useState(false);
+  const [blueCanvas, setBlueCanvas] = useState(() => document.documentElement.dataset.theme === 'blue');
+  function toggleTheme() {
+    const next = !blueCanvas;
+    document.documentElement.dataset.theme = next ? 'blue' : 'cream';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#014BAA' : '#F8F3F0');
+    try { localStorage.setItem('portfolio-theme', next ? 'blue' : 'cream'); } catch { /* Keep the in-memory preference. */ }
+    setBlueCanvas(next);
+  }
   return <header className="site-header">
-    <div className="reading-progress" aria-hidden="true" />
+    <div className="reading-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} />
     <a className="brand" href="/#home"><span className="brand-mark" aria-hidden="true">zk<span>↗</span></span><span>Zaheer Khan<small>Independent developer</small></span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{nav.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
     <a className="header-cta" href={projectMail}>Start a conversation <ArrowUpRightIcon /></a>
+    <button type="button" className="theme-switch" onClick={toggleTheme} aria-label="Blue canvas theme" aria-pressed={blueCanvas} title={blueCanvas ? 'Switch to cream canvas' : 'Switch to blue canvas'}>{blueCanvas ? <SunIcon aria-hidden="true" /> : <MoonIcon aria-hidden="true" />}</button>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild><Button variant="outline" className="mobile-menu-button" aria-label="Open navigation" aria-expanded={open}><Bars2Icon /></Button></DialogTrigger>
       <DialogContent className="mobile-menu"><DialogHeader><DialogTitle>Navigate</DialogTitle><DialogDescription>Zaheer Khan · independent developer</DialogDescription></DialogHeader>
@@ -88,6 +98,29 @@ function Header() {
       </DialogContent>
     </Dialog>
   </header>;
+}
+function QuickNav() {
+  const [open, setOpen] = useState(false);
+  const container = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !container.current?.contains(event.target)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
+  const navigateTo = (id: 'projects' | 'contact' | 'home') => {
+    setOpen(false);
+    requestAnimationFrame(() => document.getElementById(id)?.focus({ preventScroll: true }));
+  };
+  return <nav ref={container} className="quick-nav" aria-label="Quick navigation" onKeyDown={event => {
+    if (event.key === 'Escape' && open) { event.preventDefault(); setOpen(false); button.current?.focus(); }
+  }}>
+    <button ref={button} type="button" aria-label={open ? 'Close quick navigation' : 'Open quick navigation'} aria-expanded={open} aria-controls={open ? 'quick-nav-links' : undefined} onClick={() => setOpen(!open)}>{open ? <XMarkIcon aria-hidden="true" /> : <EllipsisHorizontalIcon aria-hidden="true" />}</button>
+    {open && <div id="quick-nav-links" className="quick-nav-links"><a href="#projects" onClick={() => navigateTo('projects')}><BriefcaseIcon aria-hidden="true" /> Work</a><a href="#contact" onClick={() => navigateTo('contact')}><EnvelopeIcon aria-hidden="true" /> Email</a><a href="#home" onClick={() => navigateTo('home')}><ArrowUpIcon aria-hidden="true" /> Top</a></div>}
+  </nav>;
 }
 function ProjectImage({ item, eager = false }: { item: Case; eager?: boolean }) {
   if (!item.image) return null;
@@ -106,6 +139,7 @@ function CaseDetails({ item }: { item: Case }) {
 function App() {
   const root = useRef<HTMLDivElement>(null);
   useScrollMotion(root);
+  const showQuickNav = usePagePosition();
   const [selected, setSelected] = useState<Case | null>(fromLocation);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const trigger = useRef<HTMLElement | null>(null);
@@ -122,10 +156,15 @@ function App() {
     else window.history.replaceState(null, '', '/#projects');
   }
   async function copyEmail() { try { await navigator.clipboard.writeText(identity.email); setCopyState('copied'); } catch { setCopyState('failed'); } }
+  useEffect(() => {
+    if (copyState !== 'copied') return;
+    const timer = window.setTimeout(() => setCopyState('idle'), 2800);
+    return () => window.clearTimeout(timer);
+  }, [copyState]);
   return <div ref={root}>
     <a className="skip-link" href="#main-content">Skip to content</a><Header />
     <main id="main-content" tabIndex={-1}>
-      <section className="hero page-width" id="home">
+      <section className="hero page-width" id="home" tabIndex={-1}>
         <div className="hero-copy"><p className="eyebrow">MUMBAI, INDIA · WORKING ACROSS DOMAINS</p><h1>Useful things,<br /><em>thoughtfully built.</em></h1><p className="hero-lead">I’m Zaheer Khan, an independent developer. I build custom web apps and practical AI automation for people with problems worth solving.</p><div className="hero-actions"><a className="button-link" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a><a className="underlined-link" href="#projects">See the work <span aria-hidden="true">↓</span></a></div><p className="hero-note"><TextGenerateEffect words="From an early idea to a working product." /></p></div>
         <div className="hero-project"><div className="hero-frame"><img src={cases[0].secondaryImage} alt={cases[0].secondaryAlt} fetchPriority="high" /></div><div className="hero-project-bottom"><span>POCKETWARE / ILLUSTRATIVE DEMO DATA</span><a href={pathFor(cases[0])} onClick={event => openProject(cases[0], event)}>Explore the case study <ArrowUpRightIcon /></a></div><span className="hero-stamp" aria-hidden="true">01 / MADE REAL</span></div>
       </section>
@@ -138,9 +177,10 @@ function App() {
       </section>
       <section className="approach" id="approach"><div className="page-width approach-grid"><div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>Build the thing<br />that <em>needs to exist.</em></h2></div><div className="offer-list"><article><span>01</span><div><h3>Custom web applications</h3><p>Interfaces, APIs and workflows designed around your actual use case — not a generic template.</p></div></article><article><span>02</span><div><h3>Practical AI automation</h3><p>Targeted integrations and tools where automation genuinely helps people do their work.</p></div></article><a href={projectMail} className="underlined-link">Tell me about your project <ArrowUpRightIcon /></a></div></div></section>
       <section id="about" className="about page-width"><div><p className="eyebrow">A LITTLE ABOUT ME</p><h2>One builder.<br /><em>Many kinds of problems.</em></h2></div><div className="about-copy"><p>I’m based in Mumbai and work across full-stack development and AI. My experience includes .NET, Angular and Azure alongside independent product work. I care about the details people notice and the foundations they don’t have to.</p><a className="underlined-link" href={identity.resume} target="_blank" rel="noreferrer">Read my résumé <ArrowDownTrayIcon /></a><div className="about-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></section>
-      <section id="contact" className="contact"><div className="page-width"><p className="eyebrow">THE NEXT CONVERSATION</p><h2>Have a project<br /><em>in mind?</em></h2><p className="contact-intro">Tell me what you need and when you’re hoping to start. A few lines is enough.</p><a className="contact-main" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a><div className="contact-fallback"><span>Or email directly</span><a href={`mailto:${identity.email}`}>{identity.email}</a><Button variant="outline" onClick={copyEmail}><ClipboardDocumentIcon />{copyState === 'copied' ? 'Email copied' : 'Copy email'}</Button><p role="status" aria-live="polite">{copyState === 'copied' ? 'Email copied to your clipboard.' : copyState === 'failed' ? 'Automatic copy is unavailable. Select the email below, or use the email link.' : '\u00a0'}</p>{copyState === 'failed' && <label>Email to copy<input readOnly value={identity.email} onFocus={event => event.currentTarget.select()} /></label>}</div>
+      <section id="contact" className="contact" tabIndex={-1}><div className="page-width"><p className="eyebrow">THE NEXT CONVERSATION</p><h2>Have a project<br /><em>in mind?</em></h2><p className="contact-intro">Tell me what you need and when you’re hoping to start. A few lines is enough.</p><a className="contact-main" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a><div className="contact-fallback"><span>Or email directly</span><a href={`mailto:${identity.email}`}>{identity.email}</a><Button variant="outline" onClick={copyEmail} data-state={copyState}>{copyState === 'copied' ? <CheckIcon aria-hidden="true" /> : <ClipboardDocumentIcon aria-hidden="true" />}{copyState === 'copied' ? 'Email copied' : copyState === 'failed' ? 'Try copying again' : 'Copy email'}</Button><p role="status" aria-live="polite">{copyState === 'copied' ? 'Email copied to your clipboard.' : copyState === 'failed' ? 'Automatic copy is unavailable. Select the email below, or use the email link.' : '\u00a0'}</p>{copyState === 'failed' && <label>Email to copy<input readOnly value={identity.email} onFocus={event => event.currentTarget.select()} /></label>}</div>
         <footer className="site-footer"><a href="/#home">Zaheer Khan ↗</a><span>Independent developer · Mumbai, India</span><span>Praxis North · future studio</span><a href="#home">Back to top ↑</a></footer></div></section>
     </main>
+    {showQuickNav && selected === null && <QuickNav />}
     <Dialog open={selected !== null} onOpenChange={closeProject}><DialogContent className="project-dialog" onCloseAutoFocus={event => { event.preventDefault(); (trigger.current ?? document.getElementById('projects'))?.focus({ preventScroll: true }); }}>{selected && <CaseDetails item={selected} />}</DialogContent></Dialog>
   </div>;
 }

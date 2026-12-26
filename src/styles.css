@@ -17,4 +17,46 @@
 @media(max-width:900px) { html { scroll-padding-top:72px; } .page-width { width:calc(100% - 36px); } .site-header { height:68px; padding-inline:18px; gap:12px; } .brand { font-size:14px; } .brand-mark { font-size:30px; } .brand small { font-size:8px; } .desktop-nav,.header-cta { display:none; } .mobile-menu-button { display:flex!important; margin-left:auto; width:44px; height:44px; padding:10px!important; border-radius:0; color:var(--blue); } .hero { display:flex; flex-direction:column; align-items:stretch; gap:28px; padding-block:47px 62px; min-height:0; } .hero-copy h1 { font-size:clamp(45px,11vw,78px); margin:21px 0; } .hero-lead { font-size:16px; max-width:560px; } .hero-actions { margin-top:24px; gap:8px 17px; } .hero-note { display:none; } .hero-project { padding:20px 0 0 12px; } .hero-frame { aspect-ratio:1.55; border-width:5px; box-shadow:10px 12px 0 #014baa17; } .hero-stamp { top:2px; right:0; font-size:7px; } .hero-project-bottom { font-size:8px; } .work { padding-block:60px 75px; } .work-intro { display:block; padding-bottom:32px; } .work-intro h2 { margin-top:22px; font-size:clamp(48px,12vw,80px); } .work-intro > p:last-child { margin-top:22px; font-size:14px; } .case-list { gap:26px; padding-top:26px; } .case-card,.case-getmyplot,.case-prakash-interiors { display:flex; flex-direction:column; min-height:0; } .case-copy,.case-getmyplot .case-copy { order:2; padding:25px 24px 28px; } .case-card .project-visual { order:1; height:260px; } .case-copy h3 { margin-top:18px; font-size:clamp(39px,10vw,64px); } .case-description { margin-top:15px; font-size:15px; } .case-more { margin-top:17px; } .project-visual figcaption { font-size:8px; padding:9px 12px; } .archive { display:block; margin-top:65px; } .archive-list { margin-top:23px; } .approach { padding-block:65px; } .approach-grid,.about { display:block; } .approach h2,.about h2 { font-size:clamp(45px,10vw,70px); margin:22px 0 42px; } .offer-list h3 { font-size:24px; } .about { padding-block:75px; } .about-copy { padding:0; } .about-copy p { font-size:16px; } .contact { padding-top:70px; } .contact h2 { font-size:clamp(62px,13vw,105px); } .contact-main { font-size:clamp(25px,6vw,45px); } .contact-main svg { width:30px; } .contact-fallback { padding-block:30px 45px; } .site-footer { font-size:9px; } .site-footer span:nth-child(3) { width:100%; } .project-dialog { padding:48px 20px 28px; } .detail-facts { grid-template-columns:1fr; gap:20px; } .detail-description { font-size:16px; } }
 @media(max-width:370px) { .hero-copy h1 { font-size:43px; } .hero-actions .button-link { font-size:11px; } .case-card .project-visual { height:215px; } .contact h2 { font-size:60px; } }
 .detail-secondary { margin-bottom:28px; }
+/* The two modes exchange only the original brand colors, never the project imagery. */
+html[data-theme="blue"] { --blue:#F8F3F0; --cream:#014BAA; --rule:#f8f3f088; }
+@theme inline { --color-border:var(--rule); }
+html[data-theme="blue"] .case-getmyplot .case-copy { background:var(--cream); }
+html[data-theme="blue"] .project-visual { background:#003c8d; }
+html[data-theme="blue"] .button-link:hover { background:#e7ded8; }
+html[data-theme="blue"] .contact-main:hover { background:#014baa12; }
+html[data-theme="blue"] .contact-fallback button:hover { background:#014baa12; }
+html[data-theme="blue"] .hero-frame { box-shadow:20px 22px 0 #f8f3f02a; }
+html[data-theme="blue"] .hero-project { color:var(--blue); }
+html[data-theme="blue"] .hero-stamp { color:var(--blue); }
+.approach,.contact { border-color:var(--rule); }
+.offer-list article,.contact-main,.site-footer { border-color:var(--rule); }
+.contact-fallback button { border-color:var(--rule); color:var(--cream); }
+[data-slot="dialog-content"] [data-slot="dialog-description"] { color:var(--blue); }
+[data-slot="dialog-content"] button[data-slot="dialog-close"] { color:var(--blue); }
+.theme-switch { display:grid; place-items:center; flex:none; width:44px; height:44px; border:1px solid var(--rule); background:transparent; color:var(--blue); }
+.theme-switch:hover,.theme-switch:focus-visible { background:var(--blue); color:var(--cream); }
+.reading-progress { pointer-events:none; z-index:1; }
+.case-card { transition:border-color .3s ease,box-shadow .3s ease; }
+.case-card:hover,.case-card:focus-within { border-color:var(--blue); box-shadow:0 8px 22px #014baa16; }
+.case-more svg,.hero-project-bottom svg { transition:transform .25s ease; }
+.case-card:hover .case-more svg,.case-card:focus-within .case-more svg { transform:translate(3px,-3px); }
+.contact-fallback button { transition:background-color .3s ease,color .3s ease,transform .25s ease; }
+.contact-fallback button[data-state="copied"] { background:var(--cream); color:var(--blue); }
+.contact-fallback button:active { transform:scale(.97); }
+.quick-nav { display:none; }
+@media(max-width:900px) {
+  .theme-switch { margin-left:auto; }
+  .mobile-menu-button { margin-left:0; }
+  .quick-nav { display:block; position:fixed; z-index:35; bottom:calc(18px + env(safe-area-inset-bottom)); right:12px; background:var(--cream); color:var(--blue); border:1px solid var(--rule); box-shadow:0 8px 24px #001c4270; padding:3px; animation:dock-arrive .25s ease-out both; }
+  .quick-nav button { display:grid; place-items:center; width:46px; height:46px; padding:0; border:0; background:transparent; color:inherit; }
+  .quick-nav button:hover,.quick-nav-links a:hover { background:var(--blue); color:var(--cream); }
+  .quick-nav svg { width:20px; height:20px; }
+  .quick-nav-links { position:absolute; bottom:calc(100% + 8px); right:-1px; width:172px; display:grid; padding:3px; background:var(--cream); border:1px solid var(--rule); box-shadow:0 8px 24px #001c4270; }
+  .quick-nav-links a { display:flex; align-items:center; gap:12px; min-height:44px; padding:0 12px; font-size:12px; font-weight:600; }
+  .quick-nav-links a + a { border-top:1px solid var(--rule); }
+}
+@keyframes dock-arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:no-preference) {
+  :root,.site-header,.approach,.contact,.case-copy,.project-visual figcaption,[data-slot="dialog-content"],.theme-switch,.button-link,.quick-nav { transition:color .3s ease,background-color .3s ease,border-color .3s ease; }
+}
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
