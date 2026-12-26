@@ -37,7 +37,7 @@ npx shadcn@latest add @aceternity/text-generate-effect -y
 
 ### Content
 
-- `src/data/*.json` preserves all six original JSON datasets unchanged: five projects, four timeline entries, three certifications, three testimonials, skills, and services/process/availability.
+- `src/data/*.json` retains original projects, timeline, certifications, skills, and services/process/availability. Fabricated testimonials were removed after the site owner confirmed they were not genuine.
 - Original typed models are retained alongside the data. `src/data/index.ts` checks imported data and narrows category/status values at the boundary.
 - Missing project screenshots are intentionally not rendered. Editorial numbered panels replace broken image references without fabricating screenshots.
 - Every project opens an accessible, keyboard-dismissable shadcn Dialog containing the complete description, technology, features, original outcomes, and real links. A link to the GitHub profile is labelled **GitHub profile**, not source repository. Only the LinkedIn Post Generator currently has a live demo URL in the original data.
