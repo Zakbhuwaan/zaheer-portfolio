@@ -93,6 +93,14 @@ test('quick navigation enters after hero, links to sections and leaves at contac
   await expect(dock).toHaveCount(0);
 });
 
+test('reading progress updates when animation frames are throttled', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; });
+  await page.evaluate(() => scrollTo({ top: 1200, behavior: 'instant' }));
+  await expect.poll(async () => Number(await page.getByRole('progressbar', { name: 'Page reading progress' }).getAttribute('aria-valuenow'))).toBeGreaterThan(0);
+});
+
 test('progress works with motion enabled and dock is desktop-hidden', async ({ page }, testInfo) => {
   await page.goto('/');
   await page.evaluate(() => scrollTo({ top: 1100, behavior: 'instant' }));
