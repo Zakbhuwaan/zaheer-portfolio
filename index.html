@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#014BAA" />
+    <meta name="theme-color" content="#F8F3F0" />
+    <script>
+      document.documentElement.dataset.theme = 'cream';
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'blue') {
+          document.documentElement.dataset.theme = 'blue';
+          document.querySelector('meta[name="theme-color"]').content = '#014BAA';
+        }
+      } catch { /* Storage can be unavailable in private browsing. */ }
+    </script>
     <title>Zaheer Khan — Independent Developer | Web Apps & Practical AI</title>
     <meta
       name="description"

@@ -96,6 +96,7 @@ test('clipboard success and manual-copy fallback', async ({ page }) => {
   expect(await page.evaluate(() => sessionStorage.getItem('copied-email'))).toBe('zaheerkhan.khalid@proton.me');
   await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('Denied'); } } }));
   await page.getByRole('button', { name: 'Email copied' }).click();
+  await expect(page.getByRole('button', { name: 'Try copying again' })).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Email to copy' })).toHaveValue('zaheerkhan.khalid@proton.me');
 });
 test('email contact remains available without JavaScript', async ({ browser }) => {
@@ -109,12 +110,16 @@ test('email contact remains available without JavaScript', async ({ browser }) =
 });
 test('no horizontal overflow from 320 to desktop and reduced-motion content stays visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [320, 375, 390, 768, 780, 900, 901, 1024, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 }); await page.goto('/'); await page.evaluate(() => document.fonts.ready);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow at ${width}px`).toBeLessThanOrEqual(1);
-    if (width >= 768 && width <= 900) {
-      await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
-      expect(await page.getByTestId('featured-project').first().evaluate(el => getComputedStyle(el).flexDirection)).toBe('column');
+  for (const theme of ['cream', 'blue']) {
+    for (const width of [320, 375, 390, 768, 780, 900, 901, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 }); await page.goto('/');
+      if (theme === 'blue' && await page.getByRole('button', { name: 'Blue canvas theme' }).getAttribute('aria-pressed') === 'false') await page.getByRole('button', { name: 'Blue canvas theme' }).click();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow at ${width}px in ${theme} mode`).toBeLessThanOrEqual(1);
+      if (width >= 768 && width <= 900) {
+        await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+        expect(await page.getByTestId('featured-project').first().evaluate(el => getComputedStyle(el).flexDirection)).toBe('column');
+      }
     }
   }
   await expect(page.getByTestId('featured-project').first()).toBeVisible();
