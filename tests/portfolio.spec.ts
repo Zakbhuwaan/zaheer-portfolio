@@ -9,7 +9,10 @@ test('featured order, actual screenshots, statuses and honest copy', async ({ pa
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Useful things');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/I build web apps\s*and AI tools\./);
+  await expect(page.locator('#projects h2')).toHaveText(/What I’ve\s*built\./);
+  await expect(page.locator('#approach h2')).toHaveText(/What I can build\s*for you\./);
+  await expect(page.locator('#about h2')).toHaveText(/About\s*Zaheer\./);
   const cards = page.getByTestId('featured-project');
   await expect(cards).toHaveCount(3);
   for (const [index, item] of featured.entries()) {
@@ -29,6 +32,21 @@ test('featured order, actual screenshots, statuses and honest copy', async ({ pa
   await expect(page.locator('.archive-list a')).toHaveCount(5);
   expect(errors).toEqual([]);
 });
+test('mobile first screen names the offer and keeps project inquiry visible', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const viewport of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const heading = page.getByRole('heading', { level: 1 });
+    const inquiry = page.locator('.hero-actions').getByRole('link', { name: 'Tell me about your project' });
+    await expect(heading).toBeVisible();
+    await expect(inquiry).toBeVisible();
+    expect(await heading.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThan(viewport.height);
+    expect(await inquiry.evaluate(el => el.getBoundingClientRect().bottom)).toBeLessThan(viewport.height);
+  }
+});
+
 test('case details, deep links, correct public URLs and back/forward', async ({ page }) => {
   await page.goto('/');
   for (const item of featured) {
