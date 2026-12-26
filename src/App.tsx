@@ -1,870 +1,147 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-} from "react";
-import {
-  ArrowUpRightIcon,
-  ArrowDownIcon,
-  ArrowDownTrayIcon,
-  Bars2Icon,
-  ClipboardDocumentIcon,
-  CheckIcon,
-  MapPinIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TextGenerateEffect } from "@/components/ui/text-generate-effect";
-import {
-  certifications,
-  identity,
-  projects,
-  services,
-  skills,
-  timeline,
-} from "@/data";
-import type { Project } from "@/data/project.model";
-import { useScrollMotion } from "@/hooks/use-scroll-motion";
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ArrowUpRightIcon, ArrowDownTrayIcon, Bars2Icon, ClipboardDocumentIcon } from '@heroicons/react/24/outline';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { TextGenerateEffect } from '@/components/ui/text-generate-effect';
+import { identity, projects as olderProjects } from '@/data';
+import { useScrollMotion } from '@/hooks/use-scroll-motion';
 
-const navigation = [
-  { href: "#projects", label: "Work" },
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#contact", label: "Contact" },
+type Case = {
+  id: string; title: string; category: string; slug?: string; type: string; description: string;
+  image?: string; alt?: string; caption?: string; secondaryImage?: string; secondaryAlt?: string; secondaryCaption?: string; liveUrl?: string; liveLabel?: string;
+  challenge: string; build: string; role: string; status: string; stack?: string;
+};
+const cases: Case[] = [
+  {
+    id: 'pocketware', title: 'Pocketware', category: 'Product · wardrobe', slug: 'product', type: 'Independent product',
+    description: 'A wardrobe organizer that starts with the clothes you actually own.',
+    image: '/assets/images/pocketware-demo-wardrobe.webp', alt: 'Pocketware wardrobe grid showing nine illustrative garment cards in the real app',
+    caption: 'Actual app with an isolated demo wardrobe and original illustrative garment art — not customer data.',
+    secondaryImage: '/assets/images/pocketware-demo-today.webp', secondaryAlt: 'Pocketware Today view composing an outfit from illustrative demo garments', secondaryCaption: 'Today view with the same fictional local wardrobe; the live public app starts empty.',
+    liveUrl: 'https://pocketware.pocketware.workers.dev', liveLabel: 'Open Pocketware',
+    challenge: 'Make it easier to see what is in a wardrobe and keep track of what gets worn, washed or set aside.',
+    build: 'An installable web app with a Today view, wardrobe, laundry and insights. Clothes are stored on-device in IndexedDB; optional account features and photo analysis use a separate API. These screenshots show the real app with isolated illustrative data, not a live customer wardrobe.',
+    role: 'Independent design and development across the interface, local storage and backend.',
+    status: 'Live product · public app starts with an empty wardrobe; screenshots use an isolated demo.', stack: 'React · IndexedDB · Cloudflare Workers',
+  },
+  {
+    id: 'getmyplot', title: 'GetMyPlot', category: 'Tool · property', slug: 'tool', type: 'Proof of concept',
+    description: 'A structured way to explore redevelopment assumptions and assemble a report.',
+    image: '/assets/images/getmyplot-demo-report.webp', alt: 'GetMyPlot proof-of-concept report builder showing a sample report cover in the app’s AEC-branded interface',
+    caption: 'Actual app, local sample project. The interface currently uses the AEC name; the figures are illustrative.',
+    secondaryImage: '/assets/images/getmyplot-demo-feasibility.webp', secondaryAlt: 'GetMyPlot sample summary displaying area calculations and a visible unreviewed-rules warning', secondaryCaption: 'Illustrative feasibility figures from built-in sample assumptions; rules have not been expert-reviewed.',
+    liveUrl: 'https://getmyplot.vercel.app', liveLabel: 'Open login-gated app',
+    challenge: 'Feasibility work spans property inputs, area calculations, financial assumptions and a report people can review.',
+    build: 'A multi-tenant proof of concept with project forms, deterministic calculations, report customization, preview and PDF export. Inputs, estimates and calculated values are differentiated in the product. The screenshot comes from a separate local account using the app’s built-in sample project; the public URL opens at login.',
+    role: 'Full-stack implementation of the web app, API, calculation and report flow.',
+    status: 'Login-gated POC · DCPR scheme and simplified formulas have not been reviewed by a qualified professional. Not validated financial or regulatory advice.',
+    stack: 'React · TypeScript · Fastify · SQL · Playwright PDF',
+  },
+  {
+    id: 'prakash-interiors', title: 'Prakash Interiors', category: 'Website · interiors', slug: 'website', type: 'Concept / practice project',
+    description: 'An editorial, responsive website concept for an interior design practice.',
+    image: '/assets/images/prakash-public.webp', alt: 'Prakash Interiors concept website hero, with editorial typography and an illustrative interior photograph',
+    caption: 'Actual public concept page. Interior photography is illustrative imagery sourced from Unsplash.',
+    liveUrl: 'https://prakash-interiors-mumbai.vercel.app', liveLabel: 'Explore concept site',
+    challenge: 'Explore how a warm visual identity could make an interiors portfolio feel personal and easy to navigate.',
+    build: 'A responsive concept with an editorial project gallery, material swatches, dialogs and motion controls. Project stories and photography are illustrative, not client commissions.',
+    role: 'Independent concept, design and front-end development.',
+    status: 'Concept / practice project · not a delivered client commission', stack: 'HTML · CSS · GSAP',
+  },
 ];
-const filters = [
-  { id: "all", label: "All work" },
-  { id: "ai", label: "AI / ML" },
-  { id: "fullstack", label: "Full-stack" },
-];
-function number(index: number) {
-  return String(index + 1).padStart(2, "0");
+const archiveDescriptions: Record<string, string> = {
+  'flight-booking-portal': 'Flight search and booking application exercise with a simulated checkout.',
+  'okr-tracker-api': 'Goal and check-in tracking application in development.',
+  'sentiment-recommendation-system': 'Machine-learning capstone exploring recommendation and review sentiment.',
+  'linkedin-post-generator': 'Writing assistant experiment using prompts and a Streamlit interface.',
+  'deadlift-rep-counter': 'Computer-vision exercise for counting lift repetitions from a webcam.',
+};
+const archive: Case[] = olderProjects.map((project) => ({
+  id: project.id, title: project.title, category: project.category, type: 'Earlier technical project',
+  description: archiveDescriptions[project.id] ?? 'Earlier development project.',
+  challenge: 'An earlier technical exploration, retained here for existing project links.',
+  build: archiveDescriptions[project.id] ?? 'Earlier development project.',
+  role: 'Development project.', status: 'Archive · no public demo linked',
+}));
+const allCases = [...cases, ...archive];
+const projectMail = `mailto:${identity.email}?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent('Hi Zaheer,\n\nWhat I need help with: \n\nMy timeframe: \n\nA little context or a useful link: \n\nThanks,\n')}`;
+const nav = [{ href: '/#projects', label: 'Work' }, { href: '/#approach', label: 'What I do' }, { href: '/#about', label: 'About' }, { href: '/#contact', label: 'Contact' }];
+function fromLocation(): Case | null {
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  if (parts[0] === 'project') return allCases.find((item) => item.id === parts[1]) ?? null;
+  if (parts[0] === 'projects') return allCases.find((item) => item.id === parts[2] && (item.slug ?? item.category) === parts[1]) ?? null;
+  return null;
 }
-function projectFromLocation() {
-  const parts = window.location.pathname.split("/").filter(Boolean);
-  const id =
-    parts[0] === "projects"
-      ? parts[2]
-      : parts[0] === "project"
-        ? parts[1]
-        : undefined;
-  return (
-    projects.find(
-      (project) =>
-        project.id === id &&
-        (parts[0] !== "projects" || project.category === parts[1]),
-    ) ?? null
-  );
-}
-
-function ChapterLabel({
-  number,
-  children,
-}: {
-  number: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="chapter-label">
-      <span>
-        {number} / {children}
-      </span>
-      <span aria-hidden="true">↗</span>
-    </div>
-  );
-}
-
+function pathFor(item: Case) { return `/projects/${item.slug ?? item.category}/${item.id}`; }
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  return (
-    <header className="site-header">
-      <div className="reading-progress" aria-hidden="true" />
-      <a href="/#home" className="brand">
-        <span className="monogram" aria-hidden="true">
-          zk<span>↗</span>
-        </span>
-        <span className="brand-caption">
-          PRAXIS NORTH<span>INDEPENDENT ENGINEER</span>
-        </span>
-        <span className="sr-only"> — Zaheer Khan, home</span>
-      </a>
-      <nav className="desktop-nav" aria-label="Main navigation">
-        {navigation.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
-      <Button variant="outline" asChild className="resume-link">
-        <a href={identity.resume} target="_blank" rel="noreferrer">
-          Résumé <ArrowDownTrayIcon />
-        </a>
-      </Button>
-      <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
-        <DialogTrigger asChild>
-          <Button
-            variant="ghost"
-            className="mobile-menu-button"
-            aria-label="Open navigation"
-            aria-expanded={menuOpen}
-          >
-            <Bars2Icon />
-          </Button>
-        </DialogTrigger>
-        <DialogContent className="mobile-menu">
-          <DialogHeader>
-            <DialogTitle>Explore</DialogTitle>
-            <DialogDescription>Praxis North / Zaheer Khan</DialogDescription>
-          </DialogHeader>
-          <nav aria-label="Mobile navigation">
-            {navigation.map((link, index) => (
-              <DialogClose asChild key={link.href}>
-                <a href={link.href}>
-                  <span className="mono">{number(index)}</span>
-                  {link.label}
-                  <ArrowUpRightIcon />
-                </a>
-              </DialogClose>
-            ))}
-          </nav>
-          <Button variant="outline" asChild>
-            <a href={identity.resume} target="_blank" rel="noreferrer">
-              Download résumé <ArrowDownTrayIcon />
-            </a>
-          </Button>
-        </DialogContent>
-      </Dialog>
-    </header>
-  );
+  const [open, setOpen] = useState(false);
+  return <header className="site-header">
+    <div className="reading-progress" aria-hidden="true" />
+    <a className="brand" href="/#home"><span className="brand-mark" aria-hidden="true">zk<span>↗</span></span><span>Zaheer Khan<small>Independent developer</small></span></a>
+    <nav className="desktop-nav" aria-label="Main navigation">{nav.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+    <a className="header-cta" href={projectMail}>Start a conversation <ArrowUpRightIcon /></a>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild><Button variant="outline" className="mobile-menu-button" aria-label="Open navigation" aria-expanded={open}><Bars2Icon /></Button></DialogTrigger>
+      <DialogContent className="mobile-menu"><DialogHeader><DialogTitle>Navigate</DialogTitle><DialogDescription>Zaheer Khan · independent developer</DialogDescription></DialogHeader>
+        <nav aria-label="Mobile navigation">{nav.map(link => <DialogClose asChild key={link.href}><a href={link.href}>{link.label}<ArrowUpRightIcon /></a></DialogClose>)}</nav>
+        <a className="button-link" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a>
+      </DialogContent>
+    </Dialog>
+  </header>;
 }
-
-function NorthArt() {
-  return (
-    <div className="north-art" aria-hidden="true">
-      <div className="north-orbit orbit-one" />
-      <div className="north-orbit orbit-two" />
-      <span className="north-n">N</span>
-      <svg viewBox="0 0 200 200" fill="none">
-        <path
-          d="M48 152 149 51M58 51h91v91"
-          stroke="currentColor"
-          strokeWidth="8"
-        />
-        <path
-          d="M100 12v18M100 170v18M12 100h18M170 100h18"
-          stroke="currentColor"
-          strokeWidth="1"
-        />
-      </svg>
-      <span className="north-coordinate">19.0760° N · 72.8777° E</span>
-    </div>
-  );
+function ProjectImage({ item, eager = false }: { item: Case; eager?: boolean }) {
+  if (!item.image) return null;
+  return <figure className={`project-visual visual-${item.id}`}><img src={item.image} alt={item.alt} loading={eager ? 'eager' : 'lazy'} /><figcaption>{item.caption}</figcaption></figure>;
 }
-
-function Hero() {
-  return (
-    <section id="home" className="hero page-width">
-      <div className="hero-meta mono">
-        <span>GENAI ENGINEER & FULL-STACK DEVELOPER</span>
-        <span>
-          <MapPinIcon /> MUMBAI, INDIA / WORKING WORLDWIDE
-        </span>
-      </div>
-      <div className="hero-grid">
-        <h1 className="hero-name">
-          <span>Zaheer</span>
-          <span>
-            Khan<span className="name-period">.</span>
-          </span>
-        </h1>
-        <div className="hero-aside">
-          <NorthArt />
-          <div className="hero-intro">
-            <p className="hero-statement">
-              <TextGenerateEffect words="Ideas into working systems." />
-            </p>
-            <p>
-              I build GenAI-powered tools and full-stack applications.
-              Thoughtful interfaces. Reliable foundations. Real-world utility.
-            </p>
-            <div className="hero-actions">
-              <Button asChild className="primary-cta">
-                <a href="#projects">
-                  Explore my work <ArrowDownIcon />
-                </a>
-              </Button>
-              <a href="#contact" className="text-link">
-                Let’s talk <ArrowUpRightIcon />
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="hero-bottom mono">
-        <span>
-          <i className="status-dot" /> AVAILABLE FOR SELECT PROJECTS
-        </span>
-        <a href="#projects">
-          SCROLL TO EXPLORE <ArrowDownIcon />
-        </a>
-        <span>ENGINEERING WITH INTENT.</span>
-      </div>
-    </section>
-  );
+function CaseDetails({ item }: { item: Case }) {
+  return <>
+    <DialogHeader><p className="eyebrow">CASE STUDY / {item.type}</p><DialogTitle className="detail-title">{item.title}</DialogTitle><DialogDescription className="detail-description">{item.description}</DialogDescription></DialogHeader>
+    <ProjectImage item={item} eager />
+    <div className="detail-facts"><div><h3>Challenge</h3><p>{item.challenge}</p></div><div><h3>The build</h3><p>{item.build}</p></div><div><h3>My role</h3><p>{item.role}</p></div><div><h3>Status & context</h3><p>{item.status}</p></div></div>
+    {item.secondaryImage && <figure className="project-visual detail-secondary"><img src={item.secondaryImage} alt={item.secondaryAlt ?? ''} loading="lazy" /><figcaption>{item.secondaryCaption}</figcaption></figure>}
+    {item.stack && <p className="detail-stack">{item.stack}</p>}
+    <div className="detail-actions">{item.liveUrl && <a className="button-link" href={item.liveUrl} target="_blank" rel="noreferrer">{item.liveLabel} <ArrowUpRightIcon /></a>}<a href={projectMail} className="underlined-link">Tell me about your project <ArrowUpRightIcon /></a></div>
+  </>;
 }
-
-function ProjectList({
-  list,
-  onOpen,
-}: {
-  list: Project[];
-  onOpen: (project: Project, event: MouseEvent<HTMLAnchorElement>) => void;
-}) {
+function App() {
   const root = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const context = gsap.context(() => {
-        gsap.from(".project-row", {
-          y: 26,
-          opacity: 0.35,
-          duration: 0.6,
-          stagger: 0.08,
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top 95%",
-            once: true,
-          },
-        });
-      }, root);
-      return () => context.revert();
-    });
-    ScrollTrigger.refresh();
-    return () => media.revert();
-  }, []);
-  return (
-    <div ref={root} className="project-list">
-      {list.map((project) => {
-        const index = projects.findIndex((item) => item.id === project.id);
-        return (
-          <article
-            className={`project-row ${index === 0 ? "featured-project" : ""}`}
-            data-testid="project"
-            key={project.id}
-          >
-            <div className="project-number" aria-hidden="true">
-              <span>{number(index)}</span>
-              {index === 0 && (
-                <>
-                  <div className="route-path" />
-                  <ArrowUpRightIcon className="route-arrow" />
-                  <span className="project-art-label mono">
-                    SEARCH → BOOK → GO
-                  </span>
-                </>
-              )}
-            </div>
-            <div className="project-information">
-              <div className="project-meta mono">
-                <span>
-                  {project.category === "ai"
-                    ? "AI / MACHINE LEARNING"
-                    : "FULL-STACK APPLICATION"}
-                </span>
-                <span className="project-status">{project.status}</span>
-              </div>
-              <h3>
-                <a
-                  id={`project-${project.id}`}
-                  href={`/projects/${project.category}/${project.id}`}
-                  onClick={(event) => onOpen(project, event)}
-                >
-                  {project.title}
-                  <span className="sr-only"> — view project</span>
-                </a>
-              </h3>
-              <p>{project.description}</p>
-              <div className="project-tech mono">
-                {project.techStack.slice(0, 4).join(" / ")}
-              </div>
-            </div>
-            <Button variant="outline" asChild className="project-open">
-              <a
-                href={`/projects/${project.category}/${project.id}`}
-                onClick={(event) => onOpen(project, event)}
-                aria-label={`View ${project.title}`}
-              >
-                <ArrowUpRightIcon />
-              </a>
-            </Button>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
-
-function ProjectDetails({ project }: { project: Project }) {
-  return (
-    <>
-      <DialogHeader>
-        <div className="mono detail-eyebrow">
-          {project.category === "ai" ? "AI / MACHINE LEARNING" : "FULL-STACK"} ·{" "}
-          {project.status}
-        </div>
-        <DialogTitle className="detail-title">{project.title}</DialogTitle>
-        <DialogDescription className="detail-description">
-          {project.description}
-        </DialogDescription>
-      </DialogHeader>
-      <div className="detail-links">
-        {project.githubUrl && (
-          <Button asChild variant="outline">
-            <a href={project.githubUrl} target="_blank" rel="noreferrer">
-              {project.githubUrl.replace(/\/$/, "") === identity.github
-                ? "GitHub profile"
-                : "Source repository"}{" "}
-              <ArrowUpRightIcon />
-            </a>
-          </Button>
-        )}
-        {project.liveUrl && (
-          <Button asChild>
-            <a href={project.liveUrl} target="_blank" rel="noreferrer">
-              Live demo <ArrowUpRightIcon />
-            </a>
-          </Button>
-        )}
-        {project.videoUrl && (
-          <Button asChild variant="outline">
-            <a href={project.videoUrl} target="_blank" rel="noreferrer">
-              Demo video <ArrowUpRightIcon />
-            </a>
-          </Button>
-        )}
-      </div>
-      <div className="detail-section">
-        <h3 className="mono">THE BUILD</h3>
-        {(project.longDescription ?? project.description)
-          .split("\n\n")
-          .map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-      </div>
-      <div className="detail-section">
-        <h3 className="mono">TECHNOLOGY</h3>
-        <p>{project.techStack.join(" / ")}</p>
-      </div>
-      {project.features && (
-        <div className="detail-section">
-          <h3 className="mono">KEY FEATURES</h3>
-          <ul>
-            {project.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {project.businessImpact && (
-        <div className="detail-section">
-          <h3 className="mono">PROJECT OUTCOMES</h3>
-          <ul>
-            {project.businessImpact.map((impact) => (
-              <li key={impact}>{impact}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </>
-  );
-}
-
-function Work() {
-  const [selected, setSelected] = useState<Project | null>(projectFromLocation);
-  const [filter, setFilter] = useState("all");
+  useScrollMotion(root);
+  const [selected, setSelected] = useState<Case | null>(fromLocation);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const trigger = useRef<HTMLElement | null>(null);
   const pushed = useRef(false);
-  useEffect(() => {
-    function sync() {
-      pushed.current = false;
-      setSelected(projectFromLocation());
-    }
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
-  }, []);
-  function openProject(project: Project, event: MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    event.preventDefault();
-    trigger.current = event.currentTarget;
-    window.history.pushState(
-      { project: project.id },
-      "",
-      `/projects/${project.category}/${project.id}`,
-    );
-    pushed.current = true;
-    setSelected(project);
+  useEffect(() => { const sync = () => { pushed.current = false; setSelected(fromLocation()); }; window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync); }, []);
+  function openProject(item: Case, event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault(); trigger.current = event.currentTarget; window.history.pushState({ project: item.id }, '', pathFor(item)); pushed.current = true; setSelected(item);
   }
   function closeProject(open: boolean) {
     if (open) return;
     setSelected(null);
-    if (pushed.current) {
-      window.history.back();
-      pushed.current = false;
-    } else window.history.replaceState(null, "", "/#projects");
+    if (pushed.current) { pushed.current = false; window.history.back(); }
+    else window.history.replaceState(null, '', '/#projects');
   }
-  return (
-    <section id="projects" tabIndex={-1} className="work section page-width">
-      <ChapterLabel number="01">SELECTED WORK</ChapterLabel>
-      <div className="chapter-rule" />
-      <div className="section-heading reveal">
-        <h2>
-          Built to be
-          <br />
-          <span className="serif-word">used.</span>
-        </h2>
-        <p>
-          A selection of full-stack platforms, intelligent tools, and
-          experiments that made it out of the notebook.
-        </p>
-      </div>
-      <Tabs value={filter} onValueChange={setFilter} className="work-tabs">
-        <div className="filter-bar">
-          <TabsList variant="line" aria-label="Filter projects">
-            {filters.map((item) => (
-              <TabsTrigger value={item.id} key={item.id}>
-                {item.label}
-                <span className="filter-count">
-                  {item.id === "all"
-                    ? projects.length
-                    : projects.filter((project) => project.category === item.id)
-                        .length}
-                </span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <span className="mono work-index">
-            INDEX / {String(projects.length).padStart(2, "0")} PROJECTS
-          </span>
-        </div>
-        {filters.map((item) => (
-          <TabsContent key={item.id} value={item.id}>
-            <ProjectList
-              list={
-                item.id === "all"
-                  ? projects
-                  : projects.filter((project) => project.category === item.id)
-              }
-              onOpen={openProject}
-            />
-          </TabsContent>
-        ))}
-      </Tabs>
-      <Dialog open={selected !== null} onOpenChange={closeProject}>
-        <DialogContent
-          className="project-dialog"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            (trigger.current ?? document.getElementById("projects"))?.focus({
-              preventScroll: true,
-            });
-          }}
-        >
-          {selected && <ProjectDetails project={selected} />}
-        </DialogContent>
-      </Dialog>
-      <a
-        className="text-link work-github"
-        href={identity.github}
-        target="_blank"
-        rel="noreferrer"
-      >
-        More experiments on GitHub <ArrowUpRightIcon />
-      </a>
-    </section>
-  );
+  async function copyEmail() { try { await navigator.clipboard.writeText(identity.email); setCopyState('copied'); } catch { setCopyState('failed'); } }
+  return <div ref={root}>
+    <a className="skip-link" href="#main-content">Skip to content</a><Header />
+    <main id="main-content" tabIndex={-1}>
+      <section className="hero page-width" id="home">
+        <div className="hero-copy"><p className="eyebrow">MUMBAI, INDIA · WORKING ACROSS DOMAINS</p><h1>Useful things,<br /><em>thoughtfully built.</em></h1><p className="hero-lead">I’m Zaheer Khan, an independent developer. I build custom web apps and practical AI automation for people with problems worth solving.</p><div className="hero-actions"><a className="button-link" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a><a className="underlined-link" href="#projects">See the work <span aria-hidden="true">↓</span></a></div><p className="hero-note"><TextGenerateEffect words="From an early idea to a working product." /></p></div>
+        <div className="hero-project"><div className="hero-frame"><img src={cases[0].secondaryImage} alt={cases[0].secondaryAlt} fetchPriority="high" /></div><div className="hero-project-bottom"><span>POCKETWARE / ILLUSTRATIVE DEMO DATA</span><a href={pathFor(cases[0])} onClick={event => openProject(cases[0], event)}>Explore the case study <ArrowUpRightIcon /></a></div><span className="hero-stamp" aria-hidden="true">01 / MADE REAL</span></div>
+      </section>
+      <section className="work page-width" id="projects" tabIndex={-1}><div className="work-intro"><p className="eyebrow">SELECTED WORK / 01—03</p><h2>Proof is in<br /><em>the product.</em></h2><p>Real interfaces from shipped work and prototypes. Demo inputs and concept imagery are labeled.</p></div>
+        <div className="case-list">{cases.map((item, index) => <article className={`case-card case-${item.id}`} data-testid="featured-project" key={item.id}>
+          <div className="case-copy"><p className="eyebrow">0{index + 1} / {item.category}</p><h3><a href={pathFor(item)} onClick={event => openProject(item, event)}>{item.title}<span className="sr-only"> — view case study</span></a></h3><p className="case-type">{item.type}</p><p className="case-description">{item.description}</p><a className="case-more" href={pathFor(item)} onClick={event => openProject(item, event)}>Read the case study <ArrowUpRightIcon /></a></div>
+          <ProjectImage item={item} eager={index === 0} />
+        </article>)}</div>
+        <div className="archive"><div><p className="eyebrow">THE ARCHIVE</p><h3>Earlier experiments</h3><p>More technical explorations, kept separate from the featured work.</p></div><div className="archive-list">{archive.map(item => <a key={item.id} href={pathFor(item)} onClick={event => openProject(item, event)}>{item.title}<ArrowUpRightIcon /></a>)}</div></div>
+      </section>
+      <section className="approach" id="approach"><div className="page-width approach-grid"><div><p className="eyebrow">WHAT I CAN HELP WITH</p><h2>Build the thing<br />that <em>needs to exist.</em></h2></div><div className="offer-list"><article><span>01</span><div><h3>Custom web applications</h3><p>Interfaces, APIs and workflows designed around your actual use case — not a generic template.</p></div></article><article><span>02</span><div><h3>Practical AI automation</h3><p>Targeted integrations and tools where automation genuinely helps people do their work.</p></div></article><a href={projectMail} className="underlined-link">Tell me about your project <ArrowUpRightIcon /></a></div></div></section>
+      <section id="about" className="about page-width"><div><p className="eyebrow">A LITTLE ABOUT ME</p><h2>One builder.<br /><em>Many kinds of problems.</em></h2></div><div className="about-copy"><p>I’m based in Mumbai and work across full-stack development and AI. My experience includes .NET, Angular and Azure alongside independent product work. I care about the details people notice and the foundations they don’t have to.</p><a className="underlined-link" href={identity.resume} target="_blank" rel="noreferrer">Read my résumé <ArrowDownTrayIcon /></a><div className="about-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></section>
+      <section id="contact" className="contact"><div className="page-width"><p className="eyebrow">THE NEXT CONVERSATION</p><h2>Have a project<br /><em>in mind?</em></h2><p className="contact-intro">Tell me what you need and when you’re hoping to start. A few lines is enough.</p><a className="contact-main" href={projectMail}>Tell me about your project <ArrowUpRightIcon /></a><div className="contact-fallback"><span>Or email directly</span><a href={`mailto:${identity.email}`}>{identity.email}</a><Button variant="outline" onClick={copyEmail}><ClipboardDocumentIcon />{copyState === 'copied' ? 'Email copied' : 'Copy email'}</Button><p role="status" aria-live="polite">{copyState === 'copied' ? 'Email copied to your clipboard.' : copyState === 'failed' ? 'Automatic copy is unavailable. Select the email below, or use the email link.' : '\u00a0'}</p>{copyState === 'failed' && <label>Email to copy<input readOnly value={identity.email} onFocus={event => event.currentTarget.select()} /></label>}</div>
+        <footer className="site-footer"><a href="/#home">Zaheer Khan ↗</a><span>Independent developer · Mumbai, India</span><span>Praxis North · future studio</span><a href="#home">Back to top ↑</a></footer></div></section>
+    </main>
+    <Dialog open={selected !== null} onOpenChange={closeProject}><DialogContent className="project-dialog" onCloseAutoFocus={event => { event.preventDefault(); (trigger.current ?? document.getElementById('projects'))?.focus({ preventScroll: true }); }}>{selected && <CaseDetails item={selected} />}</DialogContent></Dialog>
+  </div>;
 }
-
-function About() {
-  return (
-    <section id="about" className="blue-chapter section">
-      <div className="page-width">
-        <ChapterLabel number="02">THE PERSON BEHIND THE CODE</ChapterLabel>
-        <div className="chapter-rule" />
-        <div className="about-grid">
-          <h2 className="reveal">
-            Good systems.
-            <br />
-            <span className="serif-word">Human outcomes.</span>
-          </h2>
-          <div className="about-copy reveal">
-            <p className="large-copy">
-              I’m Zaheer. An engineer who connects AI capability with everyday
-              usefulness.
-            </p>
-            <p>
-              I build intelligent solutions and modern web experiences that
-              solve real-world problems. My work brings together GenAI,
-              full-stack development, and the infrastructure that makes it all
-              dependable.
-            </p>
-            <p>
-              Based in Mumbai, I work across .NET, Angular, and Azure — always
-              learning, always asking how the technology can serve the people
-              using it.
-            </p>
-            <a href="#timeline" className="text-link">
-              A little more about my journey <ArrowDownIcon />
-            </a>
-          </div>
-        </div>
-        <div id="skills" className="skills-block">
-          <div className="skills-heading">
-            <h3>My working toolkit</h3>
-            <span className="mono">LANGUAGES → SYSTEMS → SHIPPED</span>
-          </div>
-          <div className="skill-groups" data-stagger>
-            {skills.groups.map((group) => (
-              <div key={group.id} className="skill-group">
-                <h4 className="mono">{group.title}</h4>
-                <p>{group.skills.join(" · ")}</p>
-              </div>
-            ))}
-            <div className="skill-group ai-skill">
-              <h4 className="mono">AI & GenAI</h4>
-              <p>
-                MCP Server Integration · LangChain · Groq / Llama 3.3 · Azure
-                AI-900
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Experience() {
-  return (
-    <section id="timeline" className="section page-width">
-      <ChapterLabel number="03">EXPERIENCE & EDUCATION</ChapterLabel>
-      <div className="chapter-rule" />
-      <div className="experience-grid">
-        <div className="experience-intro reveal">
-          <h2>
-            Always
-            <br />
-            <span className="serif-word">building.</span>
-            <br />
-            Always learning.
-          </h2>
-          <p>From machine learning foundations to enterprise-scale systems.</p>
-          <a
-            className="text-link"
-            href={identity.resume}
-            target="_blank"
-            rel="noreferrer"
-          >
-            The full résumé <ArrowDownTrayIcon />
-          </a>
-        </div>
-        <div className="timeline" data-stagger>
-          {timeline.map((entry, index) => (
-            <article
-              className="timeline-entry"
-              key={`${entry.company}-${entry.year}`}
-            >
-              <div className="timeline-top mono">
-                <span>{entry.year}</span>
-                <span>
-                  {entry.type === "education" ? "EDUCATION" : "EXPERIENCE"}
-                </span>
-              </div>
-              <h3>{entry.role}</h3>
-              <p className="company">{entry.company}</p>
-              <p className="mono timeline-location">{entry.location}</p>
-              <p>{entry.description}</p>
-              <Accordion type="single" collapsible className="timeline-details">
-                <AccordionItem value={`experience-${index}`}>
-                  <AccordionTrigger>
-                    Achievements & technologies
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <ul>
-                      {entry.achievements.map((achievement) => (
-                        <li key={achievement}>{achievement}</li>
-                      ))}
-                    </ul>
-                    <p className="mono">{entry.technologies.join(" / ")}</p>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Services() {
-  return (
-    <section id="services" className="section blue-chapter">
-      <div className="page-width">
-        <ChapterLabel number="04">WAYS TO WORK TOGETHER</ChapterLabel>
-        <div className="chapter-rule" />
-        <div className="section-heading reveal">
-          <h2>
-            Find the gap.
-            <br />
-            <span className="serif-word">Build the bridge.</span>
-          </h2>
-          <p>{services.header.subtitle}</p>
-        </div>
-        <Accordion
-          type="single"
-          collapsible
-          defaultValue={services.services[0]?.id}
-          className="services-accordion"
-        >
-          {services.services.map((service, index) => (
-            <AccordionItem
-              className="service-item reveal"
-              key={service.id}
-              value={service.id}
-            >
-              <AccordionTrigger className="service-trigger">
-                <span className="service-number mono">{number(index)}</span>
-                <span>{service.title}</span>
-              </AccordionTrigger>
-              <AccordionContent className="service-content">
-                <div>
-                  <p className="service-description">{service.description}</p>
-                  <p className="mono">{service.technologies.join(" / ")}</p>
-                </div>
-                <div>
-                  <ul>
-                    {service.deliverables.map((deliverable) => (
-                      <li key={deliverable}>
-                        <CheckIcon />
-                        {deliverable}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="service-terms mono">
-                    <span>{service.timeline}</span>
-                    <span>{service.startingPrice}</span>
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-        <div className="process-header">
-          <h3>{services.process.title}</h3>
-          <span className="mono">CLEAR SCOPE. OPEN COMMUNICATION.</span>
-        </div>
-        <div className="process-grid" data-stagger>
-          {services.process.steps.map((step) => (
-            <div className="process-step" key={step.number}>
-              <span className="mono">{step.number} /</span>
-              <h4>{step.title}</h4>
-              <p>{step.description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Credentials() {
-  return (
-    <section id="certifications" className="section page-width">
-      <ChapterLabel number="05">CONTINUED PRACTICE</ChapterLabel>
-      <div className="chapter-rule" />
-      <div className="section-heading reveal">
-        <h2>
-          Learning,
-          <br />
-          <span className="serif-word">applied.</span>
-        </h2>
-        <p>
-          Certifications and training that support the work — not a substitute
-          for doing it.
-        </p>
-      </div>
-      <div className="certifications" data-stagger>
-        {certifications.map((cert, index) => (
-          <article className="certification" key={cert.id}>
-            <div className="mono cert-top">
-              <span>
-                {number(index)} / {cert.issuer}
-              </span>
-              <PlusIcon />
-            </div>
-            <h3>{cert.title}</h3>
-            <p>{cert.description}</p>
-            <div className="mono cert-bottom">
-              <span>{cert.program}</span>
-              <span>{cert.date}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Contact() {
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle",
-  );
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(identity.email);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
-  return (
-    <section id="contact" className="contact blue-chapter section">
-      <div className="page-width">
-        <ChapterLabel number="06">THE NEXT CHAPTER</ChapterLabel>
-        <div className="chapter-rule" />
-        <div className="contact-heading reveal">
-          <h2>
-            Have something
-            <br />
-            <span className="serif-word">in mind?</span>
-          </h2>
-          <a
-            href={`mailto:${identity.email}?subject=Project%20Inquiry`}
-            className="contact-arrow"
-            aria-label="Email Zaheer about a project"
-          >
-            <ArrowUpRightIcon />
-          </a>
-        </div>
-        <div className="contact-body">
-          <div className="reveal">
-            <p className="large-copy">Let’s make it work.</p>
-            <p>
-              Tell me what you’re building, what’s getting in the way, or where
-              you’d like to go next.
-            </p>
-            <a className="email-link" href={`mailto:${identity.email}`}>
-              {identity.email}
-            </a>
-            <Button
-              variant="outline"
-              className="copy-email"
-              onClick={copyEmail}
-            >
-              {copyState === "copied" ? (
-                <CheckIcon />
-              ) : (
-                <ClipboardDocumentIcon />
-              )}
-              {copyState === "copied" ? "Email copied" : "Copy email"}
-            </Button>
-            <p role="status" aria-live="polite" className="copy-feedback">
-              {copyState === "copied"
-                ? "Email copied to your clipboard."
-                : copyState === "failed"
-                  ? "Automatic copy is unavailable. Select the email below, or use the email link."
-                  : "\u00a0"}
-            </p>
-            {copyState === "failed" && (
-              <label className="fallback-label">
-                Email to copy
-                <input
-                  readOnly
-                  value={identity.email}
-                  onFocus={(event) => event.currentTarget.select()}
-                />
-              </label>
-            )}
-          </div>
-          <div className="contact-availability">
-            <span className="mono">
-              <i className="status-dot" /> {services.availability.status}
-            </span>
-            <p>
-              {services.availability.location}
-              <br />
-              Mumbai, India
-            </p>
-            <p className="mono">{services.availability.workingHours}</p>
-            <p className="small-copy">
-              Email: {services.availability.responseTime.toLowerCase()}.
-              LinkedIn messages: typically 24–48 hours.
-            </p>
-            <div className="contact-socials">
-              <a href={identity.github} target="_blank" rel="noreferrer">
-                GitHub <ArrowUpRightIcon />
-              </a>
-              <a href={identity.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn <ArrowUpRightIcon />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="contact-word-wrap" aria-hidden="true">
-          <span className="chapter-word">ONWARDS↗</span>
-        </div>
-        <footer className="site-footer mono">
-          <a href="/#home">PRAXIS NORTH / ZAHEER KHAN</a>
-          <span>© {new Date().getFullYear()}</span>
-          <a href="#home">
-            BACK TO TOP <ArrowUpRightIcon />
-          </a>
-        </footer>
-      </div>
-    </section>
-  );
-}
-
-export default function App() {
-  const root = useRef<HTMLDivElement>(null);
-  useScrollMotion(root);
-  return (
-    <div ref={root}>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <Work />
-        <About />
-        <Experience />
-        <Services />
-        <Credentials />
-        <Contact />
-      </main>
-    </div>
-  );
-}
+export default App;
