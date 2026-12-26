@@ -6,18 +6,18 @@
     "longDescription": "Designed and implemented a full-stack flight booking system from the ground up. The backend exposes RESTful APIs built with ASP.NET Core and Entity Framework Core for real-time flight search, booking, and management operations, backed by a SQL Server database.\n\nThe Angular front-end delivers a responsive UI with seamless booking workflows, from search through checkout. Authentication and role-based access control protect user accounts and booking data, and a simulated payment flow completes the end-to-end booking experience.\n\nParticular attention was paid to the SQL Server schema and query design to support concurrent bookings without sacrificing transactional integrity.",
     "category": "fullstack",
     "status": "Completed",
-    "techStack": ["C#", "ASP.NET Core", "Entity Framework Core", "SQL Server", "Angular"],
+    "techStack": [
+      "C#",
+      "ASP.NET Core",
+      "Entity Framework Core",
+      "SQL Server",
+      "Angular"
+    ],
     "image": "assets/images/projects/flight-booking-banner.png",
     "images": [],
-    "githubUrl": "https://github.com/Zakbhuwaan",
+    "githubUrl": "",
     "liveUrl": "",
     "videoUrl": "",
-    "businessImpact": [
-      "End-to-end flight search, booking, and management in a single platform",
-      "Secure authentication and role-based access protect user and booking data",
-      "SQL Server schema optimized for concurrent bookings while maintaining transactional integrity",
-      "Simulated payment integration demonstrates a complete checkout flow"
-    ],
     "features": [
       "Flight search, booking, and management workflow",
       "RESTful APIs built with ASP.NET Core and EF Core for real-time data operations",
@@ -34,18 +34,21 @@
     "longDescription": "Built a complete OKR management system from the ground up, covering the full stack from a .NET Core REST API to an Angular 17 frontend.\n\nThe backend implements JWT authentication using ASP.NET Identity with role-based access (admin vs. team member), and exposes endpoints for managing Objectives, Key Results, Check-ins, Teams, and AI-generated summaries. Entity Framework Core handles data persistence with SQL Server and code-first migrations.\n\nThe AI Summaries endpoint uses a language model to generate weekly progress digests for each team, turning raw check-in data into readable reports for stakeholders. The architecture follows clean REST conventions with controller separation and dependency injection throughout.",
     "category": "fullstack",
     "status": "In Progress",
-    "techStack": [".NET Core", "ASP.NET Identity", "Entity Framework Core", "SQL Server", "JWT", "Angular 17", "Swagger / OpenAPI", "C#"],
+    "techStack": [
+      ".NET Core",
+      "ASP.NET Identity",
+      "Entity Framework Core",
+      "SQL Server",
+      "JWT",
+      "Angular 17",
+      "Swagger / OpenAPI",
+      "C#"
+    ],
     "image": "assets/images/projects/okr-banner.png",
     "images": [],
-    "githubUrl": "https://github.com/Zakbhuwaan",
+    "githubUrl": "",
     "liveUrl": "",
     "videoUrl": "",
-    "businessImpact": [
-      "Centralises goal tracking across multiple teams in one platform",
-      "AI-generated weekly summaries save ~2h of reporting per team per week",
-      "Role-based access ensures data visibility is scoped correctly",
-      "Check-in audit trail gives full progress history per key result"
-    ],
     "features": [
       "JWT authentication with ASP.NET Identity and role-based access",
       "Full CRUD for Objectives, Key Results, Check-ins, and Teams",
@@ -64,18 +67,23 @@
     "longDescription": "Built as a GenAI capstone project, this Flask web application combines two distinct ML techniques: collaborative filtering (both user-based and item-based) to identify similar users and similar products, and sentiment analysis to rank recommendations by review quality.\n\nThe system pre-trains and serialises models using joblib — a TF-IDF vectoriser, a sentiment classifier (Logistic Regression + Naive Bayes + XGBoost ensemble), and user/item interaction matrices — so predictions are near-instant at request time without re-training.\n\nUsers enter a username, choose a recommendation mode, and receive a ranked list of products filtered to only include those with positive sentiment signals from other reviewers. The project was part of a structured ML curriculum and demonstrates end-to-end ML pipeline design: data cleaning, feature engineering, model training, serialisation, and Flask integration.",
     "category": "ai",
     "status": "Completed",
-    "techStack": ["Python", "Flask", "scikit-learn", "NLTK", "XGBoost", "Pandas", "NumPy", "joblib", "Jinja2", "HTML/CSS"],
+    "techStack": [
+      "Python",
+      "Flask",
+      "scikit-learn",
+      "NLTK",
+      "XGBoost",
+      "Pandas",
+      "NumPy",
+      "joblib",
+      "Jinja2",
+      "HTML/CSS"
+    ],
     "image": "assets/images/projects/recommendation-banner.png",
     "images": [],
-    "githubUrl": "https://github.com/Zakbhuwaan",
+    "githubUrl": "",
     "liveUrl": "",
     "videoUrl": "",
-    "businessImpact": [
-      "Personalised recommendations outperform generic bestseller lists for known users",
-      "Sentiment filtering removes poorly-reviewed products even if behaviorally popular",
-      "Pre-serialised models deliver sub-100ms inference with no retraining overhead",
-      "Dual recommendation modes (user-based vs. item-based) cover cold-start and returning users"
-    ],
     "features": [
       "User-based collaborative filtering using cosine similarity on interaction matrices",
       "Item-based collaborative filtering for product-to-product similarity",
@@ -94,19 +102,19 @@
     "longDescription": "A practical GenAI tool that generates LinkedIn posts on demand. Pick a topic (from a curated list or type your own), choose length, language, tone, and whether to include emojis and hashtags — and the app streams a post in seconds using Llama 3.3 70B via Groq.\n\nThe quality comes from few-shot prompting: a dataset of real high-engagement posts is filtered by tag, language, and length at generation time, and up to two matching examples are injected into the prompt so the model learns the writing style, not just the topic.\n\nFeatures include tone selection (Professional / Storytelling / Contrarian / Inspirational), 3-variant generation with tabs, a live character counter against LinkedIn's 3,000-char limit, copy-to-clipboard, and per-session post history.",
     "category": "ai",
     "status": "Completed",
-    "techStack": ["Python", "Streamlit", "LangChain", "Groq", "Llama 3.3 70B", "Few-Shot Prompting"],
+    "techStack": [
+      "Python",
+      "Streamlit",
+      "LangChain",
+      "Groq",
+      "Llama 3.3 70B",
+      "Few-Shot Prompting"
+    ],
     "image": "assets/images/projects/post-generator-banner.png",
     "images": [],
-    "githubUrl": "https://github.com/Zakbhuwaan/linkedin-post-generator",
-    "liveUrl": "https://auto-post-linkedin.streamlit.app",
+    "githubUrl": "",
+    "liveUrl": "",
     "videoUrl": "",
-    "businessImpact": [
-      "Cuts time-to-draft a LinkedIn post from 20 minutes to under 10 seconds",
-      "Few-shot examples from real posts ground output in proven writing styles",
-      "Tone selector produces meaningfully different posts for different audiences",
-      "Hinglish support makes the tool useful for South Asian professional audiences",
-      "3-variant generation lets users pick the best angle without regenerating blind"
-    ],
     "features": [
       "Llama 3.3 70B via Groq for near-instant streaming inference",
       "Few-shot prompting with curated high-engagement post examples",
@@ -126,17 +134,21 @@
     "longDescription": "Built a computer vision application that counts deadlift repetitions in real time using a webcam. The system uses Google's MediaPipe to extract 33 body landmark coordinates per frame, then feeds those coordinates into a pre-trained Random Forest classifier to predict the stage of the lift (up vs. down).\n\nA simple state machine tracks transitions between stages to increment the rep counter, making it robust to partial reps and noise. The desktop GUI is built with Tkinter and CustomTkinter, displaying the live webcam feed alongside the current class label, rep count, and model confidence score.\n\nThe project demonstrates the core pattern behind any pose-estimation fitness app: landmark extraction → feature engineering → classification → state machine → UI feedback.",
     "category": "ai",
     "status": "Completed",
-    "techStack": ["Python", "MediaPipe", "OpenCV", "scikit-learn", "Tkinter", "CustomTkinter", "Pandas", "NumPy"],
+    "techStack": [
+      "Python",
+      "MediaPipe",
+      "OpenCV",
+      "scikit-learn",
+      "Tkinter",
+      "CustomTkinter",
+      "Pandas",
+      "NumPy"
+    ],
     "image": "assets/images/projects/deadlift-banner.png",
     "images": [],
-    "githubUrl": "https://github.com/Zakbhuwaan",
+    "githubUrl": "",
     "liveUrl": "",
     "videoUrl": "",
-    "businessImpact": [
-      "Counts reps hands-free with no wearable or gym equipment needed",
-      "Model confidence score shown live so users know when tracking is reliable",
-      "Demonstrates full ML pipeline: data collection, landmark extraction, training, real-time inference"
-    ],
     "features": [
       "MediaPipe Pose for real-time 33-point body landmark extraction",
       "Random Forest classifier trained on labelled webcam footage",

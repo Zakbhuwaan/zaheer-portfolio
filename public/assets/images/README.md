@@ -1,49 +1,9 @@
-# Images Directory
+# Featured screenshots — provenance
 
-## Structure
+These are captures of the actual running applications, optimized to WebP. Captured at 1440 × 900 on December 26, 2026. No live user/customer content, production credentials, or real property records were used.
 
-```
-images/
-├── projects/       # Project screenshots and thumbnails
-└── README.md       # This file
-```
+- `pocketware-demo-wardrobe.webp` and `pocketware-demo-today.webp` — Pocketware source at `/home/ubuntu/work/pocketware`, locally served in an isolated guest browser profile. Nine fictional garments with original illustrative SVG art were inserted into that profile's IndexedDB. The Wardrobe and Today screens are real application UI operating on those local demo entries. The public product is at https://pocketware.pocketware.workers.dev and starts with an empty wardrobe; these images are **not** production user data or garment photography.
+- `getmyplot-demo-report.webp` and `getmyplot-demo-feasibility.webp` — private `Zakbhuwaan/GetMyPlot` source running locally against an isolated SQLite database, with a throwaway `@example.invalid` account and the app's own **Create sample project** button. The running UI is branded **AEC** although the repository is named GetMyPlot. The sample project and values are fictitious. Regulatory rules and simplified calculations have **not** been reviewed by a qualified professional; never present them as financial or regulatory advice. The public URL https://getmyplot.vercel.app is login-gated.
+- `prakash-public.webp` — screenshot of https://prakash-interiors-mumbai.vercel.app. This is an editorial website **concept**, not a client delivery. Its interior imagery is illustrative Unsplash photography, as described in that source repository.
 
-## Usage
-
-### Project Images
-
-Place project screenshots in the `projects/` directory with the following naming convention:
-
-- **Format**: `{project-id}.{extension}`
-- **Recommended size**: 1200x630px (2:1 ratio for optimal display)
-- **Supported formats**: `.png`, `.jpg`, `.webp`
-
-**Examples**:
-- `ai-1.png` - Screenshot for project with id "ai-1"
-- `fs-1.jpg` - Screenshot for project with id "fs-1"
-- `ml-sentiment-analyzer.webp` - Screenshot for ML sentiment analyzer project
-
-### Referencing in JSON
-
-Update your project entries in `src/app/data/projects.json`:
-
-```json
-{
-  "id": "ai-1",
-  "title": "AI Project",
-  "image": "assets/images/projects/ai-1.png",
-  ...
-}
-```
-
-### Best Practices
-
-1. **Optimize images** before adding them:
-   - Use tools like TinyPNG, ImageOptim, or Squoosh
-   - Aim for < 200KB per image
-
-2. **Use WebP format** when possible for better compression
-
-3. **Provide fallbacks** in your project data if image might be missing
-
-4. **Naming**: Use lowercase with hyphens (kebab-case)
+Keep these distinctions and captions attached when reusing images. Reproduction: serve Pocketware locally with `npm run dev`, seed fictional guest garments in a fresh isolated browser profile (never your real guest profile), and capture Wardrobe/Today. For GetMyPlot, clone the source, use a throwaway local SQLite database and account, select its built-in **Create sample project**, and capture Report/Summary. The original source apps were not edited or deployed to make these screenshots.
