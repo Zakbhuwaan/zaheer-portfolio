@@ -41,7 +41,6 @@ import {
   projects,
   services,
   skills,
-  testimonials,
   timeline,
 } from "@/data";
 import type { Project } from "@/data/project.model";
@@ -738,45 +737,6 @@ function Credentials() {
   );
 }
 
-function Testimonials() {
-  return (
-    <section id="testimonials" className="testimonials section page-width">
-      <ChapterLabel number="06">IN GOOD COMPANY</ChapterLabel>
-      <div className="chapter-rule" />
-      <div className="testimonial-heading reveal">
-        <h2>
-          A few words
-          <br />
-          <span className="serif-word">from others.</span>
-        </h2>
-        <p className="mono">COLLEAGUES. MENTORS. PEOPLE WHO USE THE WORK.</p>
-      </div>
-      <div className="quotes" data-stagger>
-        {testimonials.map((testimonial) => (
-          <figure className="quote" key={testimonial.id}>
-            <span className="quote-mark" aria-hidden="true">
-              “
-            </span>
-            <blockquote>{testimonial.text}</blockquote>
-            <figcaption>
-              <strong>{testimonial.name}</strong>
-              <span>
-                {testimonial.role} · {testimonial.company}
-              </span>
-              <span className="mono">
-                {testimonial.project} / {testimonial.date}
-              </span>
-              <span className="mono quote-rating">
-                {testimonial.rating} / 5
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function Contact() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
     "idle",
@@ -792,7 +752,7 @@ function Contact() {
   return (
     <section id="contact" className="contact blue-chapter section">
       <div className="page-width">
-        <ChapterLabel number="07">THE NEXT CHAPTER</ChapterLabel>
+        <ChapterLabel number="06">THE NEXT CHAPTER</ChapterLabel>
         <div className="chapter-rule" />
         <div className="contact-heading reveal">
           <h2>
@@ -903,7 +863,6 @@ export default function App() {
         <Experience />
         <Services />
         <Credentials />
-        <Testimonials />
         <Contact />
       </main>
     </div>

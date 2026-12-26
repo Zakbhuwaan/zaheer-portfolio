@@ -1,13 +1,11 @@
 import projectData from './projects.json';
 import timelineData from './timeline.json';
 import certificationData from './certifications.json';
-import testimonialData from './testimonials.json';
 import skillData from './skills.json';
 import serviceData from './services.json';
 import type { Project } from './project.model';
 import type { TimelineEntry } from './timeline.model';
 import type { Certification } from './certifications.model';
-import type { Testimonial } from './testimonials.model';
 import type { SkillsData } from './skills.model';
 import type { ServicesData } from './services.model';
 
@@ -28,7 +26,6 @@ export const timeline: TimelineEntry[] = timelineData.map((entry) => {
   return { ...entry, type };
 });
 export const certifications: Certification[] = certificationData;
-export const testimonials: Testimonial[] = testimonialData;
 export const skills: SkillsData = skillData;
 export const services: ServicesData = serviceData;
 export const identity = {

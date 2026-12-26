@@ -84,7 +84,7 @@ src/app/
 │   ├── services.json ✅
 │   ├── skills.json ✅
 │   ├── timeline.json ✅
-│   └── testimonials.json (placeholder)
+│   └── testimonials.json (removed: fabricated content)
 └── styles.css (dark minimalist theme)
 ```
 

@@ -25,7 +25,10 @@ test('identity, complete content, clean runtime, and no broken images', async ({
   await expect(page.getByTestId('project')).toHaveCount(5);
   await expect(page.locator('.timeline-entry')).toHaveCount(4);
   await expect(page.locator('.certification')).toHaveCount(3);
-  await expect(page.locator('.quote')).toHaveCount(3);
+  await expect(page.locator('.quote')).toHaveCount(0);
+  await expect(page.getByText('Rohan Deshmukh')).toHaveCount(0);
+  await expect(page.getByText('Dr. Anita Rane')).toHaveCount(0);
+  await expect(page.getByText('Kunal Verma')).toHaveCount(0);
   await expect(page.locator('.skill-group')).toHaveCount(7);
   await expect(page.locator('.service-item')).toHaveCount(3);
   await page.locator('#contact').scrollIntoViewIfNeeded();
