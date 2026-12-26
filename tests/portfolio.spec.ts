@@ -109,9 +109,13 @@ test('email contact remains available without JavaScript', async ({ browser }) =
 });
 test('no horizontal overflow from 320 to desktop and reduced-motion content stays visible', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
+  for (const width of [320, 375, 390, 768, 780, 900, 901, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 }); await page.goto('/'); await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `overflow at ${width}px`).toBeLessThanOrEqual(1);
+    if (width >= 768 && width <= 900) {
+      await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+      expect(await page.getByTestId('featured-project').first().evaluate(el => getComputedStyle(el).flexDirection)).toBe('column');
+    }
   }
   await expect(page.getByTestId('featured-project').first()).toBeVisible();
   expect(await page.locator('html').evaluate(el => getComputedStyle(el).scrollBehavior)).toBe('auto');
